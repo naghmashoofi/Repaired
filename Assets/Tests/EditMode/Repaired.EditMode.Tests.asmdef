@@ -1,0 +1,9 @@
+{
+    "name": "Repaired.EditMode.Tests",
+    "includePlatforms": [
+        "Editor"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public sealed class HorizontalMovement : MonoBehaviour
@@ -8,6 +9,15 @@ public sealed class HorizontalMovement : MonoBehaviour
     private Rigidbody2D body;
     private InputAction left;
     private InputAction right;
+    private readonly HashSet<Object> inputBlockers = new();
+
+    public void SetInputBlocked(Object owner, bool blocked)
+    {
+        if (blocked) inputBlockers.Add(owner);
+        else inputBlockers.Remove(owner);
+        if (inputBlockers.Count > 0 && body != null)
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+    }
 
     private void Awake()
     {
@@ -24,7 +34,9 @@ public sealed class HorizontalMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float direction = (right.IsPressed() ? 1f : 0f) - (left.IsPressed() ? 1f : 0f);
+        inputBlockers.RemoveWhere(owner => owner == null);
+        float direction = inputBlockers.Count > 0 ? 0f :
+            (right.IsPressed() ? 1f : 0f) - (left.IsPressed() ? 1f : 0f);
         body.linearVelocity = new Vector2(direction * speed, body.linearVelocity.y);
     }
 
