@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public sealed class PrototypeProgress : MonoBehaviour
 {
-    public enum Stage { AwaitingRequest, InspectBird }
+    public enum Stage { AwaitingRequest, InspectBird, VisitIvo }
 
     [SerializeField] private Text objectiveLabel;
 
@@ -18,10 +18,23 @@ public sealed class PrototypeProgress : MonoBehaviour
         return true;
     }
 
+    public bool TryCompleteBirdDiagnosis()
+    {
+        if (CurrentStage != Stage.InspectBird) return false;
+        SetStage(Stage.VisitIvo);
+        return true;
+    }
+
     private void SetStage(Stage stage)
     {
         CurrentStage = stage;
         if (objectiveLabel != null)
-            objectiveLabel.text = stage == Stage.AwaitingRequest ? "Talk to Mara" : "Inspect the bird";
+            objectiveLabel.text = stage switch
+            {
+                Stage.AwaitingRequest => "Talk to Mara",
+                Stage.InspectBird => "Inspect the bird",
+                Stage.VisitIvo => "Visit Ivo's Workshop",
+                _ => string.Empty
+            };
     }
 }
