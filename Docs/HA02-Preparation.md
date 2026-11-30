@@ -58,3 +58,36 @@ At inspection start: modified Docs/DevLog.md and ProjectSettings/EditorBuildSett
 This session edits documentation only: AGENTS.md, CLAUDE.md, this plan, spec 03, spec index and an appended Dev Log draft. HLD, Backlog, source code, scenes, settings and existing log text are preserved. No commit, push, scene regeneration or build was performed.
 
 Before submission: test the complete Editor loop with no Console errors; run the Windows build yourself; retest every acceptance criterion; review each script; fill personal Dev Log verification/time; commit and push all intended work yourself; verify a clean Git status; publish the zipped build on a Release and submit the repository link.
+
+## Windows packaging · 2026-11-30
+
+Unity 6000.3.28f1 built a Windows x86_64 player from commit `62576f1` with Prototype moved to the first enabled build slot. SampleScene remains enabled in the second slot. Unity reported a successful build with zero build errors and warnings. The executable's PE header confirms x86_64.
+
+The executable is `Builds/HA02-62576f1-Windows-x86_64/Repaired.exe`. The release ZIP is `Builds/HA02-62576f1-Windows-x86_64.zip`. It contains the executable and required companion files in one folder. All 182 ZIP entries were checked against the build files by SHA-256. Unity's Burst debug-information folder marked DoNotShip was excluded. Git ignores the build and archive.
+
+### Executable verification checklist · student-reported
+
+- [x] Started directly in the Repair Shop with **Talk to Mara** and **Parts: none**.
+- [x] Completed the request, diagnosis, measurement and report route. Submitted **10** before **12**, received exactly one **Replacement Linkage**, and reached **Prototype Complete**.
+- [x] Read the text, ruler and buttons without clipping.
+- [x] Used **Replay Prototype**, confirmed the session reset, and completed a second full run.
+- [x] Used **Quit** after the second run and confirmed that the game closed normally.
+
+The test resolution and Windows Player log remain unverified.
+
+### Lesson 4 context-kit review
+
+The HA02 brief in the course Drive explicitly calls for the Lesson 4 templates for root `CLAUDE.md` and the feature specs, and lists the fields for the Dev Log template. This review checked the local project and `unity-kit`, local course-file locations, and the accessible course Drive folders and search results. The Lesson 4 context-kit templates were not located. Exact template structure and any template-specific instructions for `CLAUDE.md`, feature specs and Dev Log remain unverified.
+
+Against the brief, `CLAUDE.md` covers Unity setup, implemented system ownership and mistakes. The file is longer than the brief's approximate one-screen guidance. Spec 09 contains a goal, numbered Play Mode criteria, edge cases, examples and scope boundaries. Its verification section records existing evidence and does not establish when the original draft was written. Dev Log Session 11 records the factual fields and leaves actual time blank for the student. Review the other entries for the brief's listed fields and confirm the spec-before-build sequence against your work history.
+
+### Submission checklist
+
+- [x] Playable Windows x86_64 build and student-reported verification of the full loop.
+- [x] Release ZIP prepared and checked against the build files.
+- [x] Root `CLAUDE.md` present. Specs and Dev Log present, with the historical scope and verification caveats above.
+- [x] Review spec 09 against the code and existing tests. Include it with the submitted feature specs.
+- [ ] Review the scripts and the context and Dev Log gaps above. Retest every acceptance criterion as requested by the brief. Lesson 4 context-kit template compliance remains unverified.
+- [ ] Fill in actual time for Dev Log Session 11. Stage the intended files, commit and push, and verify the repository state.
+- [ ] Publish a GitHub Release with the ZIP attached. If the repository is private, give the lecturer access.
+- [ ] Submit the repository link before Lesson 7.

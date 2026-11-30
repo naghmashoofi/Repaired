@@ -126,11 +126,13 @@ The verification records here supersede the pre-implementation status in the ear
 | END-4 | Replay while holding E+D blocked both keys until release. The initial spawn, Talk to Mara, empty inventory, cleared diagnosis clues and locked measurement access were restored. |
 | END-7 and Play Mode Console | A second full run after Replay reached Prototype Complete. The Console showed zero errors and warnings. |
 
-### Remaining acceptance coverage
+### HA02 packaging regression · 2026-11-30
 
-- END-10 has partial current-slice coverage. The full retry matrix, including blank and letter measurement input, the long measurement, both wrong diagnosis options, cancelled Ivo introduction and solved revisits, has baseline evidence in specs 07–08 and was not rerun in full for this slice.
-- END-11 has partial current-slice coverage. The full movement binding and collision matrix, no-jump behavior, out-of-range and overlap targeting, exact ties, independent lock ownership and airborne dialogue were not all rerun for this slice. Specs 03, 04, 07 and 08 retain earlier results.
-- END-5 and the Windows loop, including Quit and Replay in the executable, remain pending.
+- **END-10:** A fresh Editor Play Mode callback run passed the early bird and Ivo gates, Mara cancellation and acceptance, incomplete diagnosis, both wrong faults, retained clues and cleared selection on reopen, correct diagnosis, Ivo cancellation and finish, blank and letter submissions, 10 and 14 cm feedback, cleared measurement draft on reopen, the 12 cm reward, both solved revisits and the final report. Measurement values were injected into the input field and submitted through the button callback. Specs 07–08 retain earlier typing and UI evidence.
+- **END-11:** The same run exercised all four doorway callbacks, checked the active location and state retention through the route, and verified that Close preserved a second owner's movement and interaction locks. A direct dialogue callback preserved downward velocity, and gravity continued with the panel open. This packaging run leaves physical movement, walls, Space, E range, overlap and tie targeting, held E, and Esc with a second owner to prior Editor evidence or a future rerun. Specs 03, 04, 07 and 08 contain earlier results.
+- The temporary probe reported 33 passing assertions and zero warnings or errors during the run.
+- Unity built the Windows x86_64 player successfully with Prototype at build index 0.
+- **Student-reported Windows results:** The executable started directly in the Repair Shop with **Talk to Mara** and **Parts: none**. The full loop passed, including submitting **10** before **12**, receiving one Replacement Linkage and reaching **Prototype Complete**. Text, ruler and buttons were readable without clipping. Replay reset the session, the second full run succeeded, and Quit closed the game normally (END-5). The test resolution and Windows Player log remain unverified. See [HA02 preparation](HA02-Preparation.md#executable-verification-checklist--student-reported).
 
 ### Manual checklist at 1280×720
 

@@ -185,3 +185,16 @@ My manual falling check was inconclusive; Codex verified it separately through a
 - **Verification limits** — Spec 10 lists the detailed regression variants that were not rerun for this slice. Windows-build verification remains pending.
 - **How I verified it** — I tested in Unity Play Mode at 1280×720. I entered a wrong measurement, retried with the correct answer, and confirmed the Replacement Linkage and Return to Mara objective survived travel. I cancelled Mara's report with Close and Esc without losing progress. Reopening started at line one. I clicked Report back and confirmed that the completion screen was readable and blocked movement, E and Esc. I clicked Replay while holding E+D and confirmed both keys stayed blocked until I released them. Replay restored the initial shop spawn, Talk to Mara, empty inventory, cleared diagnosis clues and locked measurement access. I completed a second full run after Replay and reached Prototype Complete again. The Console showed zero errors and warnings.
 - **Time spent** — 30 min
+
+## 2026-11-30 · Session 11 · HA02 Windows packaging (draft)
+
+- **Goal** — Package commit `62576f1` as a Windows x86_64 player and review the remaining completion regressions.
+- **Model** — ChatGPT/Codex (exact model label not recorded).
+- **Key prompts** — Build commit `62576f1` for Windows x86_64 with Prototype as the entry scene. Rerun practical END-10 and END-11 checks, record the student's executable results, and prepare a release ZIP.
+- **What the AI produced** — The Unity 6000.3.28f1 Editor built `Builds/HA02-62576f1-Windows-x86_64/Repaired.exe`. The release archive is `Builds/HA02-62576f1-Windows-x86_64.zip`. Git ignores both.
+- **Accepted** — The student reported that the Windows gameplay checks passed, as detailed below, and requested the release ZIP.
+- **Changed (and why)** — Moved Prototype to the first enabled build slot so the player starts in the Repair Shop. SampleScene remains enabled in the second slot. Updated the submission checklist and spec evidence to reflect the build and verification.
+- **Rejected (and why)** — Batch launch attempts exited before building, so packaging ran in the connected Editor. The release ZIP excluded Unity's Burst debug-information folder marked DoNotShip.
+- **Agent verification** — Unity reported zero build errors and warnings, and the executable's PE header confirmed x86_64. The temporary Editor Play Mode probe passed 33 assertions with zero warnings or errors during the run. It exercised the END-10 retry route through report and selected END-11 travel, independent lock and falling-dialogue checks using callbacks. Spec 10 records remaining input checks. All 182 ZIP entries matched their source files by SHA-256.
+- **How I verified it (student-reported)** — I launched the Windows executable and started directly in the Repair Shop with **Talk to Mara** and **Parts: none**. I completed the full route, submitted **10** before **12**, received exactly one Replacement Linkage, and reached **Prototype Complete**. The text, ruler and buttons were readable without clipping. Replay reset the session correctly, and I completed a second full run. Quit closed the game normally. The test resolution and Player log remain unverified.
+- **Time spent** — 30 min

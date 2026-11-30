@@ -1,6 +1,6 @@
 # Repaired project context
 
-Draft reviewed against the repository on 2026-11-25. Lesson 4 context-kit templates have not been located; this follows the assignment brief, not a verified kit template. ChatGPT/Codex is lecturer-approved.
+This file follows the assignment brief. Lesson 4 context-kit templates have not been located, so template compliance remains unverified. ChatGPT/Codex is lecturer-approved.
 
 ## Project setup
 
@@ -18,14 +18,12 @@ Draft reviewed against the repository on 2026-11-25. Lesson 4 context-kit templa
 
 ## Architecture and conventions
 
-The single-scene layout, movement, interaction and location components exist. PrototypeProgress, Inventory, DialogueUI and puzzle ownership below are planned conventions, not implemented systems.
-
-- Keep HA02 in one Prototype scene with separate Repair Shop, Village Street, and Ivo Workshop roots. Location transitions switch the active root and place the player at an explicit spawn point.
-- PrototypeProgress is the single authority for investigation stage, solved puzzles, and the completion condition.
-- Inventory owns collected item IDs and prevents duplicate rewards.
+- The Windows build starts in Prototype. LocationManager switches between its Repair Shop, Village Street, and Ivo Workshop roots and places the player at a configured spawn. Travel preserves session progress.
+- PrototypeProgress owns the investigation stage, objective text, and guarded transitions through completion. Inventory tracks the single Replacement Linkage, rejects duplicate grants, and displays the parts readout.
 - HorizontalMovement owns horizontal Rigidbody2D velocity only. There is no jump action.
 - PlayerInteraction finds the current nearby interactable and invokes it from E. Interactable objects do not read keyboard input themselves.
-- DialogueUI presents fixed authored lines. Puzzle components own only their local puzzle UI and report results to PrototypeProgress.
+- Mara and Ivo choose authored dialogue by stage. DialogueUI presents the lines and handles advancement and cancellation. BirdDiagnosisUI owns examined clues and fault selection. LinkageMeasurementUI owns the ruler, input and retry feedback. Both puzzles use PrototypeProgress to advance the stage.
+- Dialogue, inspection, puzzles and completion hold their own movement and interaction locks. PrototypeCompletionUI reloads the scene for Replay, which resets the session, and shows Quit in the Windows player.
 - Put runtime code under Assets/Scripts, grouped by feature when the folder grows. Use one public type per file and match the file name to the type.
 - Keep tunable values in private serialized fields on the component that owns them. Keep shared stage and item IDs in enums or constants, not repeated strings.
 - Prefer small components with one clear owner. Do not search the scene every frame or duplicate progression state across objects.
