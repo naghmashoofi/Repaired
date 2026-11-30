@@ -101,7 +101,12 @@ public sealed class BirdDiagnosisUI : MonoBehaviour
         else
         {
             choicesRoot.SetActive(false);
-            clue.text = "Diagnosed: the wing linkage is bent. " + NextStep;
+            clue.text = "Diagnosed: the wing linkage is bent. " + (progress.CurrentStage switch
+            {
+                PrototypeProgress.Stage.MeasureLinkage => "Measure the reference linkage with Ivo.",
+                PrototypeProgress.Stage.ReturnToMara => "Return to Mara with the replacement linkage.",
+                _ => NextStep
+            });
         }
 
         IsOpen = true;

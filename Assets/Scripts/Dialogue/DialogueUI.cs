@@ -18,8 +18,9 @@ public sealed class DialogueUI : MonoBehaviour
     private InputAction closeAction;
     private string[] lines;
     private int lineIndex;
-    private Func<bool> acceptRequest;
-    private bool acceptancePending;
+    private Action finishAction;
+    private string finishLabel;
+    private bool finishPending;
     private int cancelledFrame = -1;
 
     public bool IsOpen { get; private set; }
@@ -35,7 +36,7 @@ public sealed class DialogueUI : MonoBehaviour
 
     private void OnEnable() => closeAction.Enable();
 
-    public void Open(string speaker, string[] conversation, Func<bool> accept)
+    public void Open(string speaker, string[] conversation, Action onFinish = null, string finalLabel = "Finish")
     {
         if (!isActiveAndEnabled || IsOpen || cancelledFrame == Time.frameCount ||
             (inspection != null && inspection.IsOpen)) return;
@@ -51,7 +52,8 @@ public sealed class DialogueUI : MonoBehaviour
 
         lines = (string[])conversation.Clone();
         lineIndex = 0;
-        acceptRequest = accept;
+        finishAction = onFinish;
+        finishLabel = finalLabel;
         speakerText.text = speaker;
         ShowLine();
         IsOpen = true;
@@ -66,7 +68,7 @@ public sealed class DialogueUI : MonoBehaviour
         if (lineIndex < lines.Length - 1)
             advanceLabel.text = "Continue";
         else
-            advanceLabel.text = acceptRequest != null ? "Accept request" : "Finish";
+            advanceLabel.text = finishLabel;
     }
 
     private void Advance()
@@ -77,9 +79,9 @@ public sealed class DialogueUI : MonoBehaviour
             lineIndex++;
             ShowLine();
         }
-        else if (acceptRequest != null)
+        else if (finishAction != null)
         {
-            acceptancePending = true;
+            finishPending = true;
         }
         else
         {
@@ -89,11 +91,11 @@ public sealed class DialogueUI : MonoBehaviour
 
     private void LateUpdate()
     {
-        // UI clicks and Esc are processed before this point, so cancellation can clear the request.
-        if (!acceptancePending) return;
-        acceptancePending = false;
-        acceptRequest();
+        // Let Close and Esc clear a pending final action before committing it.
+        if (!finishPending) return;
+        Action action = finishAction;
         Close();
+        action();
     }
 
     private void OnEscape(InputAction.CallbackContext context) => Cancel();
@@ -109,8 +111,8 @@ public sealed class DialogueUI : MonoBehaviour
     {
         if (!IsOpen) return;
         IsOpen = false;
-        acceptancePending = false;
-        acceptRequest = null;
+        finishPending = false;
+        finishAction = null;
         lines = null;
         if (panelRoot != null) panelRoot.SetActive(false);
         if (movement != null) movement.SetInputBlocked(this, false);

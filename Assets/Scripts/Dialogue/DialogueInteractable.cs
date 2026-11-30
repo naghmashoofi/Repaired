@@ -32,7 +32,9 @@ public sealed class DialogueInteractable : MonoBehaviour, IInteractable
         }
 
         bool opening = progress.CurrentStage == PrototypeProgress.Stage.AwaitingRequest;
-        dialogue.Open(Speaker, opening ? openingLines : reminderLines,
-            opening ? progress.TryAcceptRequest : null);
+        if (opening)
+            dialogue.Open(Speaker, openingLines, () => progress.TryAcceptRequest(), "Accept request");
+        else
+            dialogue.Open(Speaker, reminderLines);
     }
 }

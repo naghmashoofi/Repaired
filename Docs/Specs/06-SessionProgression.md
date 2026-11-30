@@ -38,3 +38,17 @@ Keep the prototype's fixed investigation sequence consistent across dialogue, pu
 ## Out of scope
 
 - Disk saves, Continue, multiple quest lines, optional objectives, branching endings, checkpoints, and cross-session persistence.
+
+## Next implementation slice: Visit Ivo through ReturnToMara
+
+Approved and implemented · 2026-11-29. At 661d159 the runtime enum ends at VisitIvo. The stage list above describes the full prototype.
+
+| From | Accepted action | Result |
+|---|---|---|
+| VisitIvo | Finish Ivo's measurement introduction | MeasureLinkage and “Measure the reference linkage”. |
+| MeasureLinkage | Accept the first validated measurement and record ReplacementLinkage | ReturnToMara and “Return to Mara”. |
+| ReturnToMara | Revisit Ivo or reopen the solved reference | Stage, objective and inventory remain stable. |
+
+PrototypeProgress checks the expected stage before acting and owns the reward and stage transition. It verifies that Inventory is configured, adds the unique ID and advances as one synchronous operation. A missing or failed grant leaves the objective at MeasureLinkage and gives no success feedback. If the ID is already present at MeasureLinkage, treat that as inconsistent setup and leave it intact without granting or advancing. Repeated calls at ReturnToMara are harmless. The measurement panel reports success only after the progression operation succeeds. Derive the solved view from progression and keep existing bird observations and summary available through the new stages.
+
+LocationManager continues switching the location roots and spawn. Both session owners remain enabled outside those roots. Restarting the scene session restores AwaitingRequest, “Talk to Mara”, an empty inventory, the initial Repair Shop spawn and closed panels. PRO-4 and PRO-5 are in scope. Spec 08 adds coverage for PRO-7 and PRO-8 and the inventory reset portion of PRO-1. PRO-6 and the Replay control remain deferred.

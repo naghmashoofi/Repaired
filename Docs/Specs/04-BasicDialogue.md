@@ -142,3 +142,23 @@ A separate agent Play Mode probe opened Mara dialogue through DialogueInteractab
 ### Final student-reported Editor checks
 
 Exactly one location root was active after every transition (MDT-9). Mara's reminder opened and closed with Finish twice in succession, and the objective stayed Inspect the bird (MDT-11). With the panels closed, A/D and arrows, opposing directions, stopping on release, both walls and Space with no jumping passed the movement regression. The student reported zero Console errors and warnings. Windows executable verification remains pending for the HA02 prototype build milestone.
+
+## Next implementation slice: Ivo's workshop conversation
+
+Approved and implemented · 2026-11-29. The existing Mara test evidence above applies to the opening slice. Spec 08 defines the new verification cases.
+
+### Proposed dialogue and actions
+
+| Stage | Text placed in Ivo's conversation | Final action |
+|---|---|---|
+| AwaitingRequest | “I need a measurement to match a linkage. Talk to Mara at the repair shop first.” | Finish closes and preserves Talk to Mara. |
+| InspectBird | “I need a measurement to match a linkage. Check the bird first so we know which part to measure.” | Finish closes and preserves Inspect the bird. |
+| VisitIvo | “A bent wing linkage? I have a reference linkage you can measure.” Then “Finish this conversation, then interact with me again to open the reference. Read where its far end meets the ruler.” | Finish enables measurement, closes dialogue and sets Measure the reference linkage. |
+| MeasureLinkage | Fresh E at Ivo opens the reference directly with the prompt “Measure linkage”. | Close or Esc returns to the workshop. |
+| ReturnToMara | “You've got the replacement linkage. Take it back to Mara.” | View measurement opens the read-only ruler summary. Close or Esc dismisses either panel. |
+
+Ivo is the only interaction target added, so the player can finish the conversation, walk away and return, or press E again to measure. Close or Esc before the first Finish preserves VisitIvo and keeps measurement locked. Reopening starts the introduction at line one. Once Finish enables measurement, access persists when leaving and returning to the workshop. Cancel wins over Finish or View measurement in the same frame. Use Continue one line at a time.
+
+### Implementation handoff
+
+Add a stage-aware Ivo interactable under the existing Ivo Workshop root. The existing DialogueInteractable is Mara-specific. Extend DialogueUI's current final-action path to support the Ivo labels and actions while preserving Mara's Accept request and Finish behavior and deferred cancellation priority. For View measurement, close the dialogue before opening the summary and keep world input blocked through the handoff. Spec 08 covers DIA-3, DIA-4 and the Ivo portions of DIA-6 and DIA-7. DIA-5 remains deferred to the report and completion slice. Existing Ivo rows marked deferred above are historical.
