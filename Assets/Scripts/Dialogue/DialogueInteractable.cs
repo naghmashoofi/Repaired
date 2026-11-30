@@ -16,11 +16,25 @@ public sealed class DialogueInteractable : MonoBehaviour, IInteractable
     };
     [SerializeField] private DialogueUI dialogue;
     [SerializeField] private PrototypeProgress progress;
+    [SerializeField] private PrototypeCompletionUI completion;
+
+    private static readonly string[] VisitIvoLines =
+        { "A bent linkage. Could Ivo help you find a replacement? Try his workshop across the street." };
+    private static readonly string[] MeasureLines =
+        { "Ivo has a reference linkage. Take its measurement so he can match the replacement." };
+    private static readonly string[] MissingLinkageLines =
+        { "I still need the replacement linkage for your report. Check with Ivo at his workshop." };
+    private static readonly string[] ReportLines =
+    {
+        "So the bent linkage is what stopped the wing. I see Ivo found a replacement.",
+        "Thank you for checking the bird and bringing back the part. I'm glad we know what's wrong."
+    };
 
     private string Speaker => string.IsNullOrWhiteSpace(speaker) ? "Mara" : speaker;
 
     public Transform InteractionTransform => transform;
-    public bool IsAvailable => dialogue == null || !dialogue.IsOpen;
+    public bool IsAvailable => (dialogue == null || !dialogue.IsOpen) &&
+        (progress == null || progress.CurrentStage != PrototypeProgress.Stage.Complete);
     public string Prompt => $"Talk to {Speaker}";
 
     public void Interact(PlayerInteraction player)
@@ -31,10 +45,39 @@ public sealed class DialogueInteractable : MonoBehaviour, IInteractable
             return;
         }
 
-        bool opening = progress.CurrentStage == PrototypeProgress.Stage.AwaitingRequest;
-        if (opening)
-            dialogue.Open(Speaker, openingLines, () => progress.TryAcceptRequest(), "Accept request");
-        else
-            dialogue.Open(Speaker, reminderLines);
+        switch (progress.CurrentStage)
+        {
+            case PrototypeProgress.Stage.AwaitingRequest:
+                dialogue.Open(Speaker, openingLines, () => progress.TryAcceptRequest(), "Accept request");
+                break;
+            case PrototypeProgress.Stage.InspectBird:
+                dialogue.Open(Speaker, reminderLines);
+                break;
+            case PrototypeProgress.Stage.VisitIvo:
+                dialogue.Open(Speaker, VisitIvoLines);
+                break;
+            case PrototypeProgress.Stage.MeasureLinkage:
+                dialogue.Open(Speaker, MeasureLines);
+                break;
+            case PrototypeProgress.Stage.ReturnToMara:
+                if (progress.CanReportBack)
+                    dialogue.Open(Speaker, ReportLines, ReportBack, "Report back");
+                else
+                    dialogue.Open(Speaker, MissingLinkageLines);
+                break;
+        }
+    }
+
+    private void ReportBack()
+    {
+        if (!progress.CanReportBack) return;
+        if (completion == null || !completion.CanPresent)
+        {
+            Debug.LogError("Mara's report requires a configured completion screen.", this);
+            return;
+        }
+
+        if (progress.TryReportBack())
+            completion.Present();
     }
 }

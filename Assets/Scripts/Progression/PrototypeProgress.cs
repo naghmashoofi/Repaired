@@ -3,12 +3,14 @@ using UnityEngine.UI;
 
 public sealed class PrototypeProgress : MonoBehaviour
 {
-    public enum Stage { AwaitingRequest, InspectBird, VisitIvo, MeasureLinkage, ReturnToMara }
+    public enum Stage { AwaitingRequest, InspectBird, VisitIvo, MeasureLinkage, ReturnToMara, Complete }
 
     [SerializeField] private Text objectiveLabel;
     [SerializeField] private Inventory inventory;
 
     public Stage CurrentStage { get; private set; }
+    public bool CanReportBack => CurrentStage == Stage.ReturnToMara &&
+        inventory != null && inventory.Contains(Inventory.Item.ReplacementLinkage);
 
     private void Awake() => SetStage(Stage.AwaitingRequest);
 
@@ -42,6 +44,13 @@ public sealed class PrototypeProgress : MonoBehaviour
 
         SetStage(Stage.ReturnToMara);
         inventory.RefreshReadout();
+        return true;
+    }
+
+    internal bool TryReportBack()
+    {
+        if (!CanReportBack) return false;
+        SetStage(Stage.Complete);
         return true;
     }
 

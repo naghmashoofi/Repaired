@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using System.Collections.Generic;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -10,6 +11,7 @@ public sealed class HorizontalMovement : MonoBehaviour
     private InputAction left;
     private InputAction right;
     private readonly HashSet<Object> inputBlockers = new();
+    private readonly HashSet<ButtonControl> heldAtStartup = new();
 
     public void SetInputBlocked(Object owner, bool blocked)
     {
@@ -30,13 +32,39 @@ public sealed class HorizontalMovement : MonoBehaviour
         right.AddBinding("<Keyboard>/rightArrow");
     }
 
-    private void OnEnable() { left.Enable(); right.Enable(); }
+    private void OnEnable()
+    {
+        left.Enable();
+        right.Enable();
+        heldAtStartup.Clear();
+        RememberHeldControls(left);
+        RememberHeldControls(right);
+    }
+
+    private void RememberHeldControls(InputAction action)
+    {
+        foreach (var control in action.controls)
+            if (control is ButtonControl button && button.isPressed)
+                heldAtStartup.Add(button);
+    }
+
+    private bool IsDirectionPressed(InputAction action)
+    {
+        if (heldAtStartup.Count == 0) return action.IsPressed();
+
+        foreach (var control in action.controls)
+            if (control is ButtonControl button && button.isPressed && !heldAtStartup.Contains(button))
+                return true;
+        return false;
+    }
+
+    private void Update() => heldAtStartup.RemoveWhere(button => !button.isPressed);
 
     private void FixedUpdate()
     {
         inputBlockers.RemoveWhere(owner => owner == null);
         float direction = inputBlockers.Count > 0 ? 0f :
-            (right.IsPressed() ? 1f : 0f) - (left.IsPressed() ? 1f : 0f);
+            (IsDirectionPressed(right) ? 1f : 0f) - (IsDirectionPressed(left) ? 1f : 0f);
         body.linearVelocity = new Vector2(direction * speed, body.linearVelocity.y);
     }
 

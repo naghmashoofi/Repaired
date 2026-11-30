@@ -11,6 +11,7 @@ public sealed class PlayerInteraction : MonoBehaviour
     private IInteractable current;
     private bool inputBlocked;
     private bool wasInteractPressed;
+    private bool waitForInteractRelease;
     private readonly HashSet<Object> inputBlockers = new();
 
     private void Awake()
@@ -21,13 +22,16 @@ public sealed class PlayerInteraction : MonoBehaviour
     private void OnEnable()
     {
         interactAction.Enable();
+        waitForInteractRelease = Keyboard.current != null && Keyboard.current.eKey.isPressed;
     }
 
     private void Update()
     {
         SelectNearestAvailable();
         inputBlockers.RemoveWhere(owner => owner == null);
-        bool isInteractPressed = interactAction.IsPressed();
+        if (waitForInteractRelease && (Keyboard.current == null || !Keyboard.current.eKey.isPressed))
+            waitForInteractRelease = false;
+        bool isInteractPressed = !waitForInteractRelease && interactAction.IsPressed();
 
         if (inputBlocked || inputBlockers.Count > 0 || current == null)
         {
