@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement a Repaired Task"
+  short_description: "Implement and verify one approved Repaired task"
+  default_prompt: "Use $implement-repaired-task to implement and verify one student-approved task from Docs/Plans/ and hand it off for independent review."

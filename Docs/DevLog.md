@@ -23,7 +23,7 @@
 
 - **Time spent:** 2-3 hours.
 
-## 2026-11-19 · Session 2 · Horizontal movement prototype (draft)
+## 2026-11-19 · Session 2 · Horizontal movement prototype
 
 - **Goal:** Implement and test horizontal movement in a simple 2D side-view placeholder scene, with no jumping.
 
@@ -50,8 +50,7 @@
 
 - **Time spent:** 1.5 hours
 
-## 2026-11-19 · Session 3 · HA02 context and feature specifications (draft)
-
+## 2026-11-19 · Session 3 · HA02 context and feature specifications
 - **Goal:** Start Home Assignment 02 in the required order by establishing the project context file and writing testable specifications for every feature in the Lesson 7 prototype before adding more gameplay code.
 
 - **Model:** Codex.
@@ -74,7 +73,7 @@
 - **How I verified it:** I later tested the location transitions manually in Unity Play Mode by travelling from the Repair Shop to Village Street, then to Ivo’s Workshop, and back through Village Street to the Repair Shop. The route worked using the E interaction. These later checks confirm the basic location travel; they do not verify the inventory or progression systems, which were not implemented yet.
 - **Time spent:** 1 hour
 
-## 2026-11-25 - Session 4 - HA02 inspection and preparation (draft)
+## 2026-11-25 - Session 4 - HA02 inspection and preparation
 
 - **Goal:** Inspect the current project and prepare a reviewable Lesson 7 plan and first unfinished feature spec without implementing gameplay.
 - **Model:** ChatGPT/Codex (exact model label not recorded).
@@ -108,7 +107,7 @@
 - **How I verified it:* After the agent could not complete scene setup, I opened Prototype in Unity and ran “Repaired → Add Bird Inspection to Prototype.” I then tested the feature manually: opening inspection with E, blocking movement while the panel was open, closing with Close and Esc, and restoring movement afterward. I also checked interaction range, repeated and held E, overlapping targets, returning from other locations, and readability at 1280×720. These follow-up test results are recorded in Session 6.
 - **Time spent:** 2 hours
 
-## 2026-11-26 - Session 6 - Bird inspection verification and commit preparation (draft)
+## 2026-11-26 - Session 6 - Bird inspection verification and commit preparation
 
 - **Goal:** Record the student's manual test reports, verify that temporary overlap fixtures were not saved, and prepare the working-step commit for the student.
 - **Model:** ChatGPT/Codex (exact model label not recorded).
@@ -127,7 +126,7 @@
 - **Agent checks and limitations:** Saved Prototype has exactly one InspectableObject, Mechanical Bird at (0, -1.5, 0), with no Test Bird duplicate. All four doorway positions match the original builder; the shop doorway is (7.2, -1.5, 0), not the temporary x=0.5 position. Only saved data was inspected; unsaved Editor state was not observed. No fresh Play Mode, visual, compilation or build tests were run in this documentation session. Earlier standalone compilation results remain recorded in Session 5.
 - **How I verified it:** I tested the feature in Unity Play Mode. I checked that pressing E near the bird opened the inspection panel, movement was blocked while it was open, and closing it with Close or Esc restored movement. I tested repeated and held E, including holding E while closing the panel, and confirmed it did not reopen until I released and pressed E again. Inspection did not open outside the bird’s range. I travelled Shop → Street → Ivo → Street → Shop and inspected the bird again successfully. Using temporary overlapping birds and a doorway, I confirmed only the nearest target activated and doorway travel stayed blocked while inspection was open. At 1280×720, all panel text and the Close button were readable without clipping. No red Console errors appeared.
 - **Time spent:** 2 hours
-## 2026-11-26 - Session 7 - Mara opens the repair investigation (draft)
+## 2026-11-26 - Session 7 - Mara opens the repair investigation
 
 - **Goal:** Let the player talk to Mara, accept the request once and receive the bird inspection objective.
 - **Model:** ChatGPT/Codex (exact model label not recorded).
@@ -149,7 +148,7 @@ I travelled through all three locations before and after acceptance, checked tha
 My manual falling check was inconclusive; Codex verified it separately through an automated Play Mode check. The Windows build has not been tested yet.
 - **Time spent:** 3 hours 
 
-## 2026-11-26 - Session 8 - Bird diagnosis and the Visit Ivo objective (draft)
+## 2026-11-26 - Session 8 - Bird diagnosis and the Visit Ivo objective
 
 - **Goal:** Let the player examine the mechanical bird, identify the bent wing linkage, and receive the objective to visit Ivo.
 - **Model:** ChatGPT/Codex (exact model label not recorded).
@@ -163,7 +162,7 @@ My manual falling check was inconclusive; Codex verified it separately through a
 - **How I verified it:** I tested bird diagnosis in Unity Play Mode at 1280×720. Before accepting Mara’s request, the bird showed its observation and reminder. After acceptance, the diagnosis panel opened. Submission with zero, one or two examined areas was blocked. Re-examining an area did not duplicate its marker. Clues persisted after closing and travelling, while closing cleared the answer selection. Both wrong answers gave feedback without removing clues, and I could reread them afterward. Selecting Wing linkage after examining all areas changed the objective to “Visit Ivo’s Workshop.” Revisits showed a read-only summary, including after travel. Restarting after solved and unsolved attempts reset progress. Movement blocking, Esc, and held-E closing worked. The UI was readable, and the Console showed zero errors and warnings. Codex’s additional automated checks are recorded separately. I have not tested the Windows build.
 - **Time spent:** 1 hour
 
-## 2026-11-29 · Session 9 · Ivo, measurement and one replacement linkage (draft)
+## 2026-11-29 · Session 9 · Ivo, measurement and one replacement linkage
 
 - **Goal** — Continue the HA02 investigation from bird diagnosis to receiving the replacement linkage and the Return to Mara objective.
 - **Key prompt** — Clarify the accepted input range, Ivo's cancelled and finished introduction, and the ruler's link to the answer. Implement the approved slice and verify progression, input, travel and reset.
@@ -175,7 +174,7 @@ My manual falling check was inconclusive; Codex verified it separately through a
 - **How I verified it** — Student-reported on 2026-11-30. I tested in Unity Play Mode at 1280×720. I checked Ivo’s dialogue gates and confirmed that cancelling the introduction kept measurement locked and reopening restarted the dialogue. Finishing unlocked measurement, including after travel. I entered 10 and got “Too short,” then 14 and got “Too long,” with no reward. Closing cleared the draft and feedback. Entering 12 gave exactly one Replacement Linkage and changed the objective to “Return to Mara.” Travel preserved the part and objective, and “View measurement” was read-only and gave no duplicate reward. Restarting reset the spawn, objective, inventory and panels. The text and ruler were readable. Movement was blocked while measuring, typing and Backspace worked, and Esc restored movement. With the panel closed, movement, stopping, wall collisions and no jumping passed. The Console showed zero errors and warnings.
 - **Time spent** 1 hour
 
-## 2026-11-30 · Session 10 · Report to Mara, prototype completion and Replay (draft)
+## 2026-11-30 · Session 10 · Report to Mara, prototype completion and Replay
 
 - **Goal** — Complete the HA02 loop by reporting the diagnosis and Replacement Linkage to Mara, then allow a fresh run.
 - **Key prompt** — Implement the approved spec 10. Save scene wiring through Unity, verify two runs joined by Replay, and remove temporary fixtures.
@@ -186,7 +185,7 @@ My manual falling check was inconclusive; Codex verified it separately through a
 - **How I verified it** — I tested in Unity Play Mode at 1280×720. I entered a wrong measurement, retried with the correct answer, and confirmed the Replacement Linkage and Return to Mara objective survived travel. I cancelled Mara's report with Close and Esc without losing progress. Reopening started at line one. I clicked Report back and confirmed that the completion screen was readable and blocked movement, E and Esc. I clicked Replay while holding E+D and confirmed both keys stayed blocked until I released them. Replay restored the initial shop spawn, Talk to Mara, empty inventory, cleared diagnosis clues and locked measurement access. I completed a second full run after Replay and reached Prototype Complete again. The Console showed zero errors and warnings.
 - **Time spent** — 30 min
 
-## 2026-11-30 · Session 11 · HA02 Windows packaging (draft)
+## 2026-11-30 · Session 11 · HA02 Windows packaging
 
 - **Goal** — Package commit `62576f1` as a Windows x86_64 player and review the remaining completion regressions.
 - **Model** — ChatGPT/Codex (exact model label not recorded).
@@ -198,3 +197,124 @@ My manual falling check was inconclusive; Codex verified it separately through a
 - **Agent verification** — Unity reported zero build errors and warnings, and the executable's PE header confirmed x86_64. The temporary Editor Play Mode probe passed 33 assertions with zero warnings or errors during the run. It exercised the END-10 retry route through report and selected END-11 travel, independent lock and falling-dialogue checks using callbacks. Spec 10 records remaining input checks. All 182 ZIP entries matched their source files by SHA-256.
 - **How I verified it (student-reported)** — I launched the Windows executable and started directly in the Repair Shop with **Talk to Mara** and **Parts: none**. I completed the full route, submitted **10** before **12**, received exactly one Replacement Linkage, and reached **Prototype Complete**. The text, ruler and buttons were readable without clipping. Replay reset the session correctly, and I completed a second full run. Quit closed the game normally. The test resolution and Player log remain unverified.
 - **Time spent** — 30 min
+
+## 2026-12-07 - Session 12 - HA03 repository audit and approved workflow
+
+- **Goal** - Inspect the HA03 baseline and establish the approved task-by-task workflow in both instruction files.
+- **Model** - ChatGPT/Codex (exact model label not recorded).
+- **Key prompts** - Inspect and report without modifications; propose Workflow sections for AGENTS.md and CLAUDE.md; apply the approved proposal with fresh-session review where possible, explicit PR approval and verification that committed changes match reviewed changes.
+- **What the AI produced** - A read-only repository/assignment audit and workflow proposal, followed by matching Workflow, Dev Log and Never do sections in AGENTS.md and CLAUDE.md. Added this session draft.
+- **Accepted** - The student explicitly approved the workflow and requested the three additional review/PR safeguards.
+- **Changed (and why)** - Replaced the brief CLAUDE.md workflow and consolidated overlapping AGENTS.md bullets into the shared workflow. Required separate specs and task plans, one approved task per branch, commands/output as evidence, review without automatic fixes, student-owned commits/pushes/merges, explicit approval before opening a PR, and re-review of post-review changes. Preserved architecture, Unity conventions, project constraints and documented AI mistakes.
+- **Rejected (and why)** - No rejected proposal recorded. Skills, hooks and gameplay changes were outside this approved step.
+- **Agent verification and limitations** - Compared the instruction sections for consistency and inspected the Git diff and whitespace checks. No fresh independent Codex-session review, compilation, Edit Mode tests, Play Mode checks, Console inspection or build was performed for this documentation-only change. Earlier audit gameplay results were historical evidence, not fresh passes. No branches, commits, pushes or PRs were created.
+- **How I verified it** - I reviewed the updated workflow instructions in AGENTS.md and CLAUDE.md and compared them against the HA03 requirements. I checked that the workflow preserves my control over commits, pushes and merges
+- **Time spent** - 30 min
+
+## 2026-12-07 - Session 13 - Planning skill revision
+
+- **Goal** - Apply the approved, simplified HA03 planning skill, reusable task plan template and interface metadata.
+- **Model** - ChatGPT/Codex (exact model label not recorded).
+- **Key prompts** - Simplify the approved skill and template; preserve HA03 requirements and the Don't section; remove the Lesson 4 template caveat from the skill; record post-merge status only through authorized documentation work; validate and show changes without committing or pushing.
+- **What the AI produced** - The first patch failed validation. Workspace approval settings rejected the corrected patch because the .agents destination is read-only in the default sandbox. In the follow-up, the student approved the upgrade and a command-level escalation succeeded for the three specified files.
+- **Accepted** - The student approved the proposal subject to the five stated corrections.
+- **Changed (and why)** - Revised SKILL.md and agents/openai.yaml and added assets/task-plan-template.md in plan-repaired-feature. The changes keep the feature spec and task plan separate, retain project-specific ownership and verification guidance, and record task completion after a confirmed merge through subsequent authorized work.
+- **Rejected (and why)** - The earlier skill-file write was rejected under the default permissions. The follow-up used approval for the scoped command. No design proposal was rejected by the student.
+- **Agent verification and limitations** - Read back the three files, checked the frontmatter and interface fields directly, resolved the template link, and compared the workflow with AGENTS.md and CLAUDE.md. The Python alias could not run the bundled validator. Desktop skill rediscovery and gameplay were untested. No Unity tests, branches, commits, pushes or PRs were created.
+- **How I verified it** - I reviewed the updated planning skill, task plan template and YAML metadata against the HA03 requirements. I confirmed that the skill separates specifications from implementation plans and requires my approval before implementation. I also resolved the permissions issue without enabling Full access.
+- **Time spent** - 30 min
+
+## 2026-12-07 - Session 14 - HA03 implementation skill
+
+- **Goal** - Create the implementation skill for one approved Repaired task.
+- **Model** - ChatGPT/Codex (exact model label not recorded).
+- **Key prompts** - Propose the implementation skill and UI metadata for approval. After approval, add a verification gate for failed or blocked checks and retain meaningful automated regression coverage.
+- **What the AI produced** - Created the approved SKILL.md and agents/openai.yaml under .agents/skills/implement-repaired-task using scoped command-level approval.
+- **Accepted** - The student approved the proposal with the two verification and regression-test additions.
+- **Changed (and why)** - The skill gates implementation on one approved task and a safe branch baseline, requires Unity verification before review readiness, and directs the agent to preserve useful tests, record evidence and prepare an independent review handoff.
+- **Rejected (and why)** - No rejected proposal recorded.
+- **Agent verification and limitations** - Read back both installed files, matched them to the approved text with the requested additions, checked the frontmatter and interface metadata directly, and compared the workflow with the planning skill, AGENTS.md and CLAUDE.md. Desktop rediscovery and execution on a gameplay task were untested.
+- **How I verified it** - I reviewed the implementation skill against the HA03 requirements and our project workflow. I checked that it implements only one approved task per branch, requires actual compilation and testing evidence, preserves regression tests and prevents unauthorized commits and merges.
+- **Time spent** - 15 min
+
+## 2026-12-07 - Session 15 - HA03 review skill
+
+- **Goal** - Install the review skill for one approved Repaired task and define the student-controlled PR handoff.
+- **Model** - ChatGPT/Codex (exact model label not recorded).
+- **Key prompts** - Propose the review skill and UI metadata, then add a persistent task review record, a duplicate PR check and cleanup safeguards for independent verification.
+- **What the AI produced** - Created SKILL.md and agents/openai.yaml under .agents/skills/review-repaired-task using scoped command-level approval.
+- **Accepted** - The student approved the proposal with the three additions.
+- **Changed (and why)** - The skill records the base and exact reviewed changes in the repository's common Git directory, requires another review when the record cannot be verified, checks for existing PRs, and preserves project files and unrelated student work during independent verification.
+- **Rejected (and why)** - No rejected proposal recorded.
+- **Agent verification and limitations** - Read back both installed files, checked their metadata directly and compared the workflow with the planning and implementation skills, AGENTS.md and CLAUDE.md. No gameplay review, review record creation, Unity verification or PR handoff was performed. Desktop skill rediscovery was untested.
+- **How I verified it** - I reviewed the review skill against the HA03 requirements and our project workflow. I checked that it reviews acceptance criteria, tests, code changes and project conventions without automatically fixing findings. I confirmed that opening a pull request requires my explicit approval and that merging remains my responsibility.
+- **Time spent** - 15 min
+
+## 2026-12-07 - Session 16 - HA03 Dev Log skill
+
+- **Goal** - Create a reusable skill for drafting accurate Repaired work-session entries.
+- **Model** - ChatGPT/Codex (exact model label unknown).
+- **Key prompts** - Propose a Dev Log skill and UI metadata using the lecturer's template. After approval, install both files unchanged, validate them and draft Session 16.
+- **What the AI produced** - Created `SKILL.md` and `agents/openai.yaml` under `.agents/skills/devlog` using scoped command-level approval.
+- **Accepted** - The student explicitly approved both proposed files without changes.
+- **Changed (and why)** - The skill checks session numbering, distinguishes proposals and attempts from completed work, attributes verification evidence, and preserves earlier entries and the student's personal fields.
+- **Rejected (and why)** - No rejected proposal or failed installation attempt recorded.
+- **Agent verification and limitations** - Read back both files, matched them to the approved proposal, checked frontmatter and interface metadata directly, and verified that the default prompt names `$devlog`. Compared the instructions with AGENTS.md, CLAUDE.md and the existing log format. Desktop skill discovery and invocation were not tested. No Unity verification was performed for this documentation change.
+- **How I verified it** - I reviewed the Dev Log skill and compared its fields with the lecturer's required template. I checked that it preserves previous entries, distinguishes verification sources and leaves personal verification and time spent for me to complete.
+- **Time spent** - 15 min
+
+## 2026-12-07 - Session 17 - HA03 hook corrections
+
+- **Goal** - Correct Repaired's existing Codex and Claude Code hooks while preserving Unity asset protections and the project workflow.
+- **Model** - ChatGPT/Codex (exact model label unknown).
+- **Key prompts** - Inspect the guard, compile and Stop hooks against official event contracts. After approval, correct trigger and feedback behavior, remove hard-coded paths, update the hook README and verify with inert fixtures.
+- **What the AI produced** - Updated the shared PowerShell scripts, Codex launch commands and hook README. Kept the Claude Code registrations in place.
+- **Accepted** - The student approved the corrections and requested simulated tests before any live modification probes.
+- **Changed (and why)** - The guard allows a narrow literal read and checks patch targets. Compilation recognizes Codex patch and shell inputs. Stop distinguishes a pass, failure, Editor-lock blocker and continued Stop. The launcher resolves the current Git root. The README distinguishes project trust, hook-definition trust and the three levels of verification.
+- **Rejected (and why)** - The pre-change guard rejected the first write command because its text mentioned protected extensions. A batch-file Unity stub did not preserve the simulated compiler failure code, so the final harness used a native stub. The first native-stub lock case exposed wrapped stderr, which the hook now captures as unwrapped diagnostic text.
+- **Agent verification and limitations** - Both JSON files and all three PowerShell scripts parsed. Nineteen simulated cases passed through Windows PowerShell launch commands in a disposable Git directory with spaces, including guard, compile, Stop and exit-code cases. Codex automatically invoked the compile hook after the tooling write, and the real CLI returned exit 7 because no Unity Pipeline instance was available. These results do not establish a real Unity compilation or Edit Mode pass. Live asset modification probes and automatic Claude Code dispatch were untested. Stop still attempts tests on initial read-only turns.
+- **Live Codex follow-up** - PreToolUse blocked `New-Item` for disposable prefab and scene paths at the repository root, outside Assets. It also blocked the guarded `Set-Content` attempt on the disposable scene path. The supported `Get-Content -LiteralPath` commands reached PowerShell and exited 1 because setup had been blocked and no fixture existed. This confirms live denial and read dispatch. A successful read and unchanged-content check on an existing fixture remain pending. No temporary C# file was created. Automatic compilation after a controlled C# edit and recompilation after cleanup were deferred to final verification.
+- **Stop and independent Edit Mode evidence** - The Stop hook automatically reported that the open Editor (PID 18688) held the project lock, so its automatic run was blocked. A separate in-Editor Pipeline run completed with 1 passed, 0 failed, 0 skipped and 0 inconclusive. Its Console check reported zero errors and warnings. This is separate from the blocked automatic run.
+- **Workspace and trust** - Git status before and after the probes matched. SHA-256 checks matched for all 113 tracked Assets and ProjectSettings paths. No temporary fixture remained. Live feedback confirmed execution of PreToolUse and Stop. The client trust status of the exact current definitions was not directly inspected.
+- **How I verified it** -I reviewed the agent's hook verification report and the results of the 19 simulated tests. I manually opened Unity and confirmed CLI connectivity through Windows PowerShell using unity status. I reviewed the reported automatic hook feedback and the separate successful Edit Mode test result. Some live verification checks remain deferred, including successful automatic compilation and a complete guard test using an existing disposable fixture.
+- **Time spent** - 15 min
+
+## 2026-12-07 - Session 18 - HA03 Edit Mode testing skill (draft)
+
+- **Goal** - Create a Repaired-specific skill for turning approved feature criteria into reusable Edit Mode regression tests.
+- **Model** - ChatGPT/Codex (exact model label unknown).
+- **Key prompts** - Propose a testing skill and UI metadata. After approval, install both files with checks for supported Unity CLI and Pipeline arguments and a Dev Log handoff grounded in observed results.
+- **What the AI produced** - Created `SKILL.md` and `agents/openai.yaml` under `.agents/skills/test-repaired-feature` using scoped command-level approval.
+- **Accepted** - The student approved the proposal with the command verification and Dev Log handoff additions.
+- **Changed (and why)** - The skill gives Repaired a repeatable way to add deterministic regression coverage alongside its existing Prototype import smoke test. It maps tests to approved criteria, prioritizes progression and puzzle state, and distinguishes Edit Mode coverage from manual gameplay checks.
+- **Rejected (and why)** - No rejected proposal or failed installation attempt recorded.
+- **Agent verification and limitations** - Read back both installed files, matched them to the approved draft with both additions, checked the metadata and invocation prompt directly, and compared the instructions with AGENTS.md, CLAUDE.md and the existing skills. The skill was not used on a gameplay feature, so no defects caught or manual verification savings were observed.
+- **Student-reported verification** - The student manually confirmed that all five project skills appeared in the `$` menu in a fresh Codex desktop session: `plan-repaired-feature`, `implement-repaired-task`, `review-repaired-task`, `devlog` and `test-repaired-feature`. This confirms discovery. Gameplay invocation remains untested.
+- **How I verified it** - I reviewed and approved the proposed testing skill and its responsibilities. I opened a fresh Codex desktop session and manually confirmed that all five project skills appeared in the $ menu. This verified successful skill discovery. The testing skill's practical effectiveness will be evaluated during gameplay development.
+- **Time spent** - 15 min
+
+## 2026-12-07 - Session 19 - HA03 workflow review and corrections
+
+- **Goal** - Review the staged HA03 workflow setup and correct the two approved findings before another review.
+- **Model** - ChatGPT/Codex (exact model label unknown).
+- **Key prompts** - Use `$review-repaired-task` to review the 20 staged files against the approved tooling requirements. After approval, correct Windows path handling, add inert guard regression checks, and restore the Session 5 heading note.
+- **What the AI produced** - A staged-content review and persistent review record, followed by the guard correction, reproducible checks in the hook README, and the restored Session 5 note and cross-reference.
+- **Accepted** - The student accepted both findings and approved the targeted corrections.
+- **Changed (and why)** - Normalized trailing dots and spaces on literal mutation targets and expanded the case-insensitive shell check to deny protected extensions followed by terminal dots. Retained the literal read exception and ordinary C# edits. Restored the original Session 5 heading from main without changing personal entries.
+- **Rejected (and why)** - Review verdict was **Changes required** because the staged guard allowed the inert trailing-dot shell write payload even though it blocked the equivalent direct edit. The prior review record is stale after these corrections and awaits replacement through re-review.
+- **Agent verification and limitations** - The review was performed in the same Codex session. After the corrections, all 19 existing simulated hook cases and all nine new inert guard cases passed. Both hook JSON files parsed, and all three PowerShell scripts had zero parser errors. The guard inputs were never executed as file writes. Live automatic compilation, the complete existing-fixture guard check, and automatic Claude Code dispatch remain deferred. The earlier automatic Stop blocker and separate in-Editor test pass retain their original attribution.
+- **How I verified it** - I reviewed the findings produced by the review skill and approved the targeted corrections. I checked the reported results of the 19 existing simulations and nine additional guard tests. The review demonstrated practical value by identifying a Windows path-handling defect before the workflow changes were committed. I also reviewed the restoration of the historical Session 5 heading. A fresh-session independent review remains pending.
+- **Time spent** - 15 min
+
+## 2026-12-07 - Session 20 - HA03 independent staged review
+
+- **Goal** - Independently review the corrected HA03 workflow setup and assess the staged snapshot for commit.
+- **Model** - ChatGPT/Codex (exact model label unknown).
+- **Key prompts** - Review the complete staged diff, verify both prior fixes, rerun non-destructive checks and save a review record for the exact snapshot. After approval, remove the trailing space from the Session 19 heading and stage the completed entry.
+- **What the AI produced** - Reviewed the 20 staged files, ran inert hook simulations and replaced the stale review record with the staged file modes and Git blob IDs.
+- **Accepted** - The student confirmed the historical draft-marker removals and blank-line change were intentional. She acknowledged that the original harness was unavailable and accepted deferring the live hook checks to final HA03 verification.
+- **Changed (and why)** - Removed one trailing space from the Session 19 heading and staged the completed entry with both personal fields preserved. Appended this draft in the working copy.
+- **Rejected (and why)** - The initial review paused because the completed Session 19 fields were unstaged. The recorded review verdict was Verification incomplete while exact replay of the original harness remained unverified. After the student's clarification, the reviewed 20-file snapshot was recommended for commit within the tooling scope.
+- **Agent verification and limitations** - Both prior findings were resolved. The trailing-dot shell case exited 2, and the full Session 5 entry matched main. All nine documented guard cases and all 19 independently reconstructed simulations passed. The original 19-case harness was unavailable for exact replay. Both hook JSON files and all three staged PowerShell scripts parsed, the two guidance files had identical workflow sections, and git diff --cached --check passed. The simulations used a stub Unity executable. Live existing-fixture guard verification, automatic compilation after an edit and cleanup, automatic Claude Code dispatch and current hook trust remain outstanding for final HA03 verification. The earlier in-Editor Edit Mode pass is historical evidence.
+- **How I verified it** - I initiated a fresh Codex session and invoked the review skill to independently review the workflow setup. I reviewed the resolution of both previous findings and the results of the nine documented guard tests and 19 reconstructed simulations. I acknowledged the unavailable original test harness and the outstanding live hook checks. I accepted the recommendation that the workflow setup was suitable for commit with these documented limitations.
+- **Time spent** - 15 min
