@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review a Repaired Task"
+  short_description: "Review one Repaired task and verify PR readiness"
+  default_prompt: "Use $review-repaired-task to independently review one approved Repaired task and report findings, acceptance-criterion results, and a review verdict."

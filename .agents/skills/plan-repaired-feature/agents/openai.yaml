@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan a Repaired Feature"
+  short_description: "Draft a Repaired spec and reviewable task plan"
+  default_prompt: "Use $plan-repaired-feature to draft a Repaired feature specification and a separate task plan for student approval."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draft a Repaired Dev Log Entry"
+  short_description: "Record Repaired session work and verification"
+  default_prompt: "Use $devlog to draft this Repaired session's Dev Log entry for my review."

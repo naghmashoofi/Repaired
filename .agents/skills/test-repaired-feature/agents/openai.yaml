@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test a Repaired Feature"
+  short_description: "Write reusable Repaired Edit Mode regression tests"
+  default_prompt: "Use $test-repaired-feature to add and run Edit Mode regression tests for one approved Repaired task."
