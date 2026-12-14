@@ -102,7 +102,7 @@ public sealed class LinkageMeasurementUI : MonoBehaviour
         else if (progress.TryAwardReplacementLinkage())
         {
             instruction.text = $"Measured: {displayedAnswer} cm";
-            feedback.text = "Received: Replacement Linkage";
+            feedback.text = "Received: Replacement Linkage\nIvo: Lina did some repair work on this bird before.";
             entryControls.SetActive(false);
         }
         else

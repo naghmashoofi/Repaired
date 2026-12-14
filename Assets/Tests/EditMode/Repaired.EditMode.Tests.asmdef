@@ -1,5 +1,6 @@
 {
     "name": "Repaired.EditMode.Tests",
+    "references": ["Unity.InputSystem"],
     "includePlatforms": [
         "Editor"
     ],

@@ -1,14 +1,28 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public sealed class PrototypeProgress : MonoBehaviour
 {
     public enum Stage { AwaitingRequest, InspectBird, VisitIvo, MeasureLinkage, ReturnToMara, Complete }
+    public enum Clue { LinasEarlierRepairs }
 
     [SerializeField] private Text objectiveLabel;
     [SerializeField] private Inventory inventory;
 
+    private readonly HashSet<Clue> clues = new();
+
     public Stage CurrentStage { get; private set; }
+    public string CurrentObjective => CurrentStage switch
+    {
+        Stage.AwaitingRequest => "Talk to Mara",
+        Stage.InspectBird => "Inspect the bird",
+        Stage.VisitIvo => "Visit Ivo's Workshop",
+        Stage.MeasureLinkage => "Measure the reference linkage",
+        Stage.ReturnToMara => "Return to Mara",
+        _ => string.Empty
+    };
+    public bool HasClue(Clue clue) => clues.Contains(clue);
     public bool CanReportBack => CurrentStage == Stage.ReturnToMara &&
         inventory != null && inventory.Contains(Inventory.Item.ReplacementLinkage);
 
@@ -42,6 +56,7 @@ public sealed class PrototypeProgress : MonoBehaviour
             return false;
         }
 
+        clues.Add(Clue.LinasEarlierRepairs);
         SetStage(Stage.ReturnToMara);
         inventory.RefreshReadout();
         return true;
@@ -57,15 +72,6 @@ public sealed class PrototypeProgress : MonoBehaviour
     private void SetStage(Stage stage)
     {
         CurrentStage = stage;
-        if (objectiveLabel != null)
-            objectiveLabel.text = stage switch
-            {
-                Stage.AwaitingRequest => "Talk to Mara",
-                Stage.InspectBird => "Inspect the bird",
-                Stage.VisitIvo => "Visit Ivo's Workshop",
-                Stage.MeasureLinkage => "Measure the reference linkage",
-                Stage.ReturnToMara => "Return to Mara",
-                _ => string.Empty
-            };
+        if (objectiveLabel != null) objectiveLabel.text = CurrentObjective;
     }
 }

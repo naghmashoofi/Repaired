@@ -13,6 +13,18 @@ public sealed class PlayerInteraction : MonoBehaviour
     private bool wasInteractPressed;
     private bool waitForInteractRelease;
     private readonly HashSet<Object> inputBlockers = new();
+    private int lastUnlockFrame = -1;
+
+    internal NotebookUI Notebook { private get; set; }
+
+    internal bool CanOpenNotebook
+    {
+        get
+        {
+            inputBlockers.RemoveWhere(owner => owner == null);
+            return !inputBlocked && inputBlockers.Count == 0 && lastUnlockFrame != Time.frameCount;
+        }
+    }
 
     private void Awake()
     {
@@ -27,6 +39,8 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     private void Update()
     {
+        // Give the notebook first refusal before dispatching a world interaction.
+        if (Notebook != null) Notebook.ProcessInput();
         SelectNearestAvailable();
         inputBlockers.RemoveWhere(owner => owner == null);
         if (waitForInteractRelease && (Keyboard.current == null || !Keyboard.current.eKey.isPressed))
@@ -84,6 +98,7 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     public void SetInputBlocked(bool blocked)
     {
+        if (inputBlocked && !blocked) lastUnlockFrame = Time.frameCount;
         inputBlocked = blocked;
         if (blocked)
         {
@@ -94,7 +109,7 @@ public sealed class PlayerInteraction : MonoBehaviour
     public void SetInputBlocked(Object owner, bool blocked)
     {
         if (blocked) inputBlockers.Add(owner);
-        else inputBlockers.Remove(owner);
+        else if (inputBlockers.Remove(owner)) lastUnlockFrame = Time.frameCount;
         // Closing UI must not treat an already held E as a fresh press.
         wasInteractPressed = interactAction != null && interactAction.IsPressed();
         if (blocked) promptUI?.Hide();
