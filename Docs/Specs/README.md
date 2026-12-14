@@ -1,6 +1,14 @@
-# HA02 prototype feature specs
+# Repaired feature specifications
 
-These specs define the Lesson 7 prototype and are the authority for implementation and Play Mode checks. The prototype demonstrates one complete Explore to Investigate to Solve to Report loop with placeholder presentation.
+## Active redesign planning
+
+Use the [HLD](../HLD.md), [MoSCoW backlog](../Backlog.md), and [detailed design brief](../Repaired_Design_Brief.md) for the redesign direction and decision status. [Spec 12](12-RedesignDocumentationMigration.md) and the [R00 plan](../Plans/02-RepairedRedesignMigration.md) define the documentation migration. Future redesign slices require their own approved specifications and plans. The redesigned route will be developed separately before an explicitly approved default-route cutover.
+
+## Historical prototype baseline
+
+The [historical prototype backlog](https://github.com/naghmashoofi/Repaired/blob/94be9767851e22c6011162a50068e6296c160976/Docs/Backlog.md) records the pre-migration scope referenced by the prototype specifications.
+
+Specs 01–10 define the Lesson 7 prototype and preserve its implementation and Play Mode evidence. The merged, playable prototype baseline demonstrates one complete Explore to Investigate to Solve to Report loop with placeholder presentation. [Spec 11](11-IvoEvidenceAndNotebook.md) and [its task plan](../Plans/01-IvoEvidenceAndNotebook.md) record the merged Lesson 10 Task 1 addition of Ivo's evidence and the minimal notebook. The linkage award, inventory readout, notebook, report, and prototype Replay remain baseline behavior during migration. The [HA02 preparation record](../HA02-Preparation.md) retains assignment verification.
 
 ## Prototype flow
 

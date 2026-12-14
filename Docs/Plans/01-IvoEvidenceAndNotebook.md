@@ -11,7 +11,7 @@
 - **Scope** — Implement the three steps below as one reviewable slice. Preserve the existing prototype route and keep the specification’s exclusions. Expected touchpoints are the progression and measurement scripts, a small notebook presenter, the existing input-lock integration if needed, the Prototype scene, and retained Editor-only tests.
 - **Dependencies** — Approved spec and plan, current main with the HA02 measurement and Replay route available, Unity 6000.3.28f1. Preserve the unrelated Unity settings line-ending changes and untracked `.vsconfig`. Recheck status before branch creation.
 - **Dedicated branch** — `codex/lesson10-task-01-ivo-evidence-notebook`. Create after approval. One PR after student verification, commit and push, independent review of the exact committed changes, and explicit PR authorization.
-- **Completion status** — NB-1 through NB-7 verified. The independent follow-up review returned Pass with minor issues, the original-project Edit Mode suite passed, the student reported 32 of 32 manual Play Mode passes, and the remaining agent fixture and Console checks passed. Student commit and merge are pending.
+- **Completion status** — Completed and merged to `main` on 2026-12-14 through [PR #2](https://github.com/naghmashoofi/Repaired/pull/2). Approved feature commit `b72e02f88e8f0fa13421838b38d4a54e974314a4`. Merge commit `94be9767851e22c6011162a50068e6296c160976`. NB-1 through NB-7 passed. The original Unity project passed 12/12 full Edit Mode tests, and the student reported 32/32 manual Play Mode passes. Agent checks confirmed gravity, independent lock ownership, and zero Unity Console errors and warnings. The independent follow-up review returned Pass with minor issues. The documented Unity serialization exception remains.
 
 ### Implementation steps
 
@@ -19,7 +19,7 @@
 2. Wire a minimal notebook into the existing Prototype Canvas and Input System EventSystem using the Unity Editor or narrowly scoped Editor tooling. Keep its controller outside location roots. Implement N and Esc, Close, modal priority, and lock cleanup. Extend the saved scene in place. The existing full prototype builder recreates the scene and is unsuitable for this addition.
 3. Use `$test-repaired-feature` to add retained NUnit cases plus run the existing scene smoke test. Keep tests in `Repaired.EditMode.Tests` under `Assets/Tests/EditMode`. Runtime scripts are currently in the predefined `Assembly-CSharp`, which the test asmdef cannot directly reference. Use a small test-side reflection adapter for existing runtime boundaries and temporary fixtures as needed. Exercise real award, progression, and location behavior. Avoid a runtime assembly migration or public test-only state. Surface any remaining testability gap before expanding scope.
 
-### Verification
+### Planned verification
 
 | Acceptance criterion | Verification method | Status and evidence |
 | --- | --- | --- |
