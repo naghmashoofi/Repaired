@@ -11,7 +11,7 @@
 - **Scope** — Add the independent C# run model and narrow runtime assembly under `Assets/Scripts/Progression/RunState/`. Add deterministic Edit Mode tests and their assembly reference. Record Spec 13, this plan, the specification index and the Dev Log. Preserve Prototype, legacy tests, scene assets, build settings and unrelated files. The R00 closeout is separate.
 - **Dependencies** — R00 merged at `16e97f6a9bebc6de6e9415fafcf7df29c830f751` and approved R01a scope.
 - **Dedicated branch** — `codex/r01a-guarded-run-state`.
-- **Completion status** — R01a implementation and student verification recorded. The student accepted the prior independent review verdict and authorized the corrections below. Review of the updated snapshot and merge remain pending. R01b remains planned.
+- **Completion status** — Completed with a final independent **PASS** and merged to `main` on 2026-12-15 through [PR #4](https://github.com/naghmashoofi/Repaired/pull/4), merge commit `975821a7c14c5e0defa8d84689afcd6ea92c1036`. The reviewed feature commit `91a1907fe2b67716703e9a0e0d4322ae26d3a0aa` matched all 12 approved paths and Git blob IDs.
 
 | Acceptance criterion | Verification method | Status and evidence |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ The student passed all 32 physical gameplay checks at 1280×720 in the existing 
 - **Goal** — An unfinished draft survives within its run, accepted completion clears it once, and a fresh run has no prior state.
 - **Scope** — Add simple run-owned draft storage and tests using test-only draft data. Verify full reset and isolation. Actual puzzles and Replay UI remain separate.
 - **Dependencies** — R01a merged and explicit authorization to begin R01b.
-- **Completion status** — Planned.
+- **Completion status** — Pending and outside the lecturer-approved HA03 submission scope. Draft storage and full redesigned fresh-run reset verification remain deferred.
 
 | Acceptance criterion | Verification method | Status and evidence |
 | --- | --- | --- |

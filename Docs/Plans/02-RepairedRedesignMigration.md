@@ -11,7 +11,7 @@
 - **Scope** — Eight documentation files listed below. Preserve the merged, playable prototype baseline, its evidence, and all workflow and test infrastructure.
 - **Dependencies** — Approved R00 specification and plan, student-provided design brief, and verified Task 1 merge. Starting main and local origin/main both resolved to `94be9767851e22c6011162a50068e6296c160976`. Starting status contained four modified Unity settings files, untracked `.vsconfig`, and the untracked student design brief.
 - **Dedicated branch** — `codex/r00-redesign-documentation-migration`.
-- **Completion status** — All six implementation acceptance criteria passed. Independent review and student documentation verification are complete. Commit, push, pull request, and merge are pending.
+- **Completion status** — Completed and merged to `main` on 2026-12-14 through [PR #3](https://github.com/naghmashoofi/Repaired/pull/3), merge commit `16e97f6a9bebc6de6e9415fafcf7df29c830f751`. All six implementation acceptance criteria passed. Independent review and student documentation verification are complete.
 
 | Acceptance criterion | Verification method | Status and evidence |
 | --- | --- | --- |
@@ -39,7 +39,11 @@ Student documentation verification passed. R00 is documentation-only. No new Uni
 | Modify completion metadata | `Docs/Plans/01-IvoEvidenceAndNotebook.md` |
 | Append | `Docs/DevLog.md` |
 
-The approved branch was created in the current checkout from the verified main baseline. The existing untracked brief stayed in place and was updated directly within its approved scope. It remains untracked for the student to stage with the other seven paths after independent review. The four unrelated Unity settings files and `.vsconfig` are excluded.
+The approved branch was created in the current checkout from the verified main baseline. Before the student committed R00, the existing design brief was an untracked file and was updated directly within the approved scope. The student committed it with the other seven approved paths in `7d5e0065987198241f1f6f9ea67f7d5abdf3d0c8`. The four unrelated Unity settings files and `.vsconfig` were excluded.
+
+## HA03 submission scope
+
+The student reported lecturer approval to submit the existing playable Prototype and the demonstrated agentic workflow for HA03. The remaining redesigned chapter is deferred to future assignments. R01a has merged through PR #4. R01b remains pending and outside the approved HA03 submission scope. See [Plan 03](03-RunStateAndObjectives.md) and the [Dev Log](../DevLog.md) for verification and closeout evidence.
 
 ## Redesign roadmap
 
