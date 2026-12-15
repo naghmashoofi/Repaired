@@ -386,3 +386,56 @@ While the mechanics worked as intended, I identified several weaknesses in the o
 - **Agent verification and limitations** - Reviewed the documentation and Git evidence. The earlier Task 1 record shows NB-1 through NB-7 passed, 12/12 full Edit Mode tests passed in the original project, and 32/32 student-reported manual Play Mode checks passed. Earlier agent checks verified gravity and independent lock ownership and showed zero Unity Console errors and warnings. All six R00 implementation acceptance criteria passed, and the student completed documentation verification successfully. No new Unity tests or gameplay verification were performed because R00 is documentation-only.
 - **How I verified it** - I manually reviewed the updated HLD, backlog, design brief, development roadmap, specification index and Dev Log. I checked that they reflect my approved redesign decisions, preserve the previous prototype and historical verification evidence, and distinguish confirmed requirements from proposed details. I also reviewed the independent review findings and approved the historical backlog reference correction.
 - **Time spent** - 15 min
+
+## 2026-12-14 - Session 26 - Plan run state and objectives
+
+- **Goal** - Assess prototype progression and propose the R01 foundation after the R00 merge.
+- **Model** - ChatGPT/Codex, exact model label unknown.
+- **Key prompts** - Use the Repaired planning workflow, verify the local R00 merge, and plan guarded state, objectives, drafts, reset, and prototype regression coverage in a read-only session.
+- **What the AI produced** - Architecture assessment, in-chat specification and two-task plan, and a proposed separate R00 documentation closeout.
+- **Accepted** - In follow-up, the student approved the independent model, named commands, read-only queries, and separate R01a and R01b tasks. She approved the conversation gates and puzzle draft lifecycle before approving Spec 13 and Plan 03 with three clarifications.
+- **Changed (and why)** - The plan distinguishes story eligibility from future puzzle validation and preserves Prototype during migration. The planning session made no repository changes.
+- **Rejected (and why)** - No student rejection recorded.
+- **Agent verification and limitations** - Inspected the local merge, worktree, documents, runtime code, and test sources. Unity verification was unrun during planning.
+- **How I verified it** - I reviewed the proposed run-state architecture, specification and task plan against my approved game redesign. I confirmed the progression gates, puzzle persistence rules, component ownership and reset requirements. I approved splitting R01 into two smaller tasks to preserve the existing prototype and make implementation easier to verify.
+- **Time spent** - 30 min
+
+## 2026-12-15 - Session 27 - Implement guarded run state and objectives
+
+- **Goal** - Implement R01a on its dedicated branch and preserve the merged Prototype.
+- **Model** - ChatGPT/Codex, exact model label unknown.
+- **Key prompts** - Record the approved documents, correct the Ivo example, implement only the guarded run-state slice, retain deterministic tests, verify in Unity, and stop before independent review and Git handoff.
+- **What the AI produced** - Spec 13, Plan 03, the specification index entry, an independent C# state model, and Edit Mode tests.
+- **Accepted** - The student approved the final R01 spec and plan and authorized R01a only. R01b and the R00 documentation closeout remain separate.
+- **Changed (and why)** - A linear milestone is the authority for objectives, eligibility, puzzle completion, and component status. Each named event checks its prerequisite before advancing. This keeps awards, fitting, and story state consistent and leaves Prototype on its original implementation.
+- **Rejected (and why)** - The first isolated Unity path was rejected by the editor. Retried from a standard Windows temporary directory. The first disposable Play Mode probe had an ambiguous type name, fixed by qualifying the type in the probe.
+- **Agent verification and limitations** - Unity 6000.3.28f1 compiled the isolated copy. Targeted Edit Mode passed 12/12 and the full suite passed 24/24. The disposable Play Mode probe passed 1/1 and sampled zero Console errors and warnings. The probe was removed. The tracked Prototype runtime, scene assets, build entry and legacy tests matched the base. Raw SHA-256 hashes matched for the six unrelated paths. Physical Prototype and live original-project Console checks remain pending. R01b and full Replay reset verification remain for later.
+- **How I verified it** - I opened the original project in Unity 6000.3.28f1 and ran the full Edit Mode test suite. All 24 tests passed. I manually completed 32 gameplay regression checks at 1280×720, covering movement, dialogue, bird inspection, location transitions, Ivo's puzzle, notebook controls, completion and Replay. All checks passed. I inspected the Console and confirmed zero errors and warnings after gameplay. I also reviewed the independent review findings and approved the corrections.
+- **Time spent** - 30 min
+
+## 2026-12-15 - Session 28 - Correct approved R01a review findings
+
+- **Goal** - Apply the two approved source corrections and rerun R01a verification.
+- **Model** - ChatGPT/Codex, exact model label unknown.
+- **Key prompts** - Rename the component enum, compare the complete observable state around every wrong-milestone call, preserve metadata GUIDs, and stop for review.
+- **What the AI produced** - Renamed the enum to `RepairComponent` and updated the new tests. The rejection matrix now compares the milestone, objective, both exit gates, final-assembly eligibility, each puzzle's eligibility and completion, and each component's status.
+- **Accepted** - The student accepted the independent review verdict of PASS WITH MINOR ISSUES for the prior snapshot and authorized these corrections. Import-generated metadata in the original project remains for her verification.
+- **Changed (and why)** - The new enum name resolves the collision with Unity's `Component` type. The expanded assertions detect changes to any observable state query after a command is rejected.
+- **Rejected (and why)** - The initial test compile failed because Unity's installed NUnit lacks `Assert.Multiple`. The retry used individual assertions with the same coverage.
+- **Agent verification and limitations** - Unity 6000.3.28f1 compiled the corrected disposable copy. Targeted Edit Mode passed 12/12 and the full suite passed 24/24, with no skips or C# diagnostics on the successful runs. The two import-expanded metadata files retained their original GUIDs in the disposable copy. The original project was not reopened, and Play Mode and live Console checks were not rerun for these corrections.
+- **How I verified it** - I reviewed the independent review findings and approved the enum rename and stronger rejection tests. I checked the agent's correction report, confirmed the reported automated test results and reviewed the scope of the corrections.
+- **Time spent** - 30 min
+
+## 2026-12-15 - Session 29 - Record original-project verification for R01a
+
+- **Goal** - Compare the R01a working tree with the independent review record and capture the student's original-project verification.
+- **Model** - ChatGPT/Codex, exact model label unknown.
+- **Key prompts** - Check reviewed fingerprints, inspect Unity-generated metadata, confirm the 12 approved paths, and record the student's automated and manual results.
+- **What the AI produced** - The fingerprint and importer comparison and the verification update to Plan 03.
+- **Accepted** - The student accepted the prior independent review verdict of PASS WITH MINOR ISSUES. She authorized the `RepairComponent` rename and complete rejected-command state comparisons, and asked to retain Unity's importer output with the existing GUIDs.
+- **Changed (and why)** - Recorded the corrected review findings and student evidence. Unity expanded the folder and assembly-definition metadata during import. The runtime and test changes match the authorized correction diff.
+- **Rejected (and why)** - No additional fixes were requested or applied.
+- **Student-reported verification** - Unity 6000.3.28f1 opened and compiled the original project. Full Edit Mode passed 24/24 (12 R01a and 12 legacy), with zero failed or unrun tests. The Console showed one expected `RejectedInventoryGrantDoesNotAddEvidence` error and zero warnings. After clearing it and finishing physical checks, the Console showed zero errors and warnings. At 1280×720, the student passed all 32 checks in the existing Prototype: movement and interaction 6/6, bird inspection and transitions 8/8, Ivo's measurement and notebook 10/10, and completion and Replay 8/8.
+- **Agent verification and limitations** - Compared the worktree against the stored review fingerprints and checked the named corrections, metadata GUIDs and importer output, scope, and unrelated file hashes. The agent did not rerun Unity in this session. Physical gameplay evidence applies to Prototype. R01b and the draft portion of R01-01 remain pending.
+- **How I verified it** - I opened the original Unity project and confirmed successful compilation. I ran all 24 Edit Mode tests through Unity's Test Runner, and all passed. I manually completed 32 gameplay checks at 1280×720, covering movement, interactions, bird inspection, location transitions, Ivo's puzzle, notebook controls, completion and Replay. All checks passed. I confirmed that the final Console contained zero errors and warnings. I also reviewed the Git status and the agent's metadata comparison to confirm that no unexpected changes were introduced.
+- **Time spent** - 1 hour
