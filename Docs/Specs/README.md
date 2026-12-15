@@ -4,6 +4,8 @@
 
 Use the [HLD](../HLD.md), [MoSCoW backlog](../Backlog.md), and [detailed design brief](../Repaired_Design_Brief.md) for the redesign direction and decision status. [Spec 12](12-RedesignDocumentationMigration.md) and the [R00 plan](../Plans/02-RepairedRedesignMigration.md) define the documentation migration. Future redesign slices require their own approved specifications and plans. The redesigned route will be developed separately before an explicitly approved default-route cutover.
 
+[Spec 13 · Run State and Objectives](13-RunStateAndObjectives.md) and [Plan 03](../Plans/03-RunStateAndObjectives.md) define the approved R01 foundation and its two implementation slices.
+
 ## Historical prototype baseline
 
 The [historical prototype backlog](https://github.com/naghmashoofi/Repaired/blob/94be9767851e22c6011162a50068e6296c160976/Docs/Backlog.md) records the pre-migration scope referenced by the prototype specifications.
