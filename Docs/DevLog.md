@@ -453,3 +453,56 @@ While the mechanics worked as intended, I identified several weaknesses in the o
 - **Agent verification and limitations** - The read-only audit confirmed the two workflow sections matched, all five skills were tracked, both hook configuration files parsed, all three scripts parsed, and the nine inert guard checks passed. It verified the merged R01a snapshot against the final fingerprint record. The earlier student-reported original-project run passed 24/24 Edit Mode tests and 32/32 manual Prototype checks, with zero Console errors and warnings after cleanup. The standalone CLI results above were supplied by the student and were not rerun during this closeout.
 - **How I verified it** - I reviewed the final HA03 audit against the assignment requirements and confirmed the submission scope with my lecturer. I installed Codex CLI, reviewed the three hook definitions, and explicitly trusted and enabled them. I observed the automatic guard blocking the temporary scene-file probe and the Stop hook successfully running all 24 Edit Mode tests. I reviewed the compilation hook feedback, including the successful diagnostic recompile and the HTTP 400 error during the C# edit probe. I accepted this as a documented verification limitation. I reviewed the cleanup report confirming that the original files were preserved.
 - **Time spent** - 1 hour
+
+## 2026-12-21 - Session 31 - Plan R01b puzzle draft persistence and run reset
+
+- **Goal** - Prepare the next redesigned chapter task after HA03 while preserving the playable Prototype.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Plan R01b from current main, preserve the approved draft, completion and Replay rules, and leave puzzle details and interfaces for later. Stop before implementation and Git handoff.
+- **What the AI produced** - Proposed six detailed criteria in [Spec 13](Specs/13-RunStateAndObjectives.md) and mapped them to Edit Mode, Play Mode and manual checks in [Plan 03](Plans/03-RunStateAndObjectives.md).
+- **Accepted** - The student reaffirmed the approved R01 requirements and subsequently approved the R01b specification, plan and single active draft approach.
+- **Changed (and why)** - The current route enables one puzzle at a time. The proposal keeps one in-memory copy tagged with that puzzle's ID and uses a new run instance for Replay. The checks cover late callbacks, independent copies and the difference between resetting the model and replaying the existing Prototype.
+- **Rejected (and why)** - No student rejection recorded.
+- **Agent verification and limitations** - Confirmed local main and origin/main at `616d32e` and the R00 and R01a merges. Inspected the current model, tests and Prototype wiring. Checked criterion coverage, local links, preservation of the R01a record and diff whitespace. The compile hook triggered during source inspection and returned exit 7 because no Unity Pipeline instance was available. No new compilation, test, gameplay, Console or build pass is claimed. Earlier results remain attributed to their original sessions.
+- **How I verified it** - I reviewed the proposed R01b specification and task plan, confirmed that they matched my approved game design, and approved the single active puzzle draft approach.
+- **Time spent** - 30 min.
+
+## 2026-12-21 - Session 32 - Implement R01b puzzle draft persistence and run reset
+
+- **Goal** - Preserve unfinished puzzle work within one playthrough and verify a fresh run resets chapter state.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Implement R01b on a dedicated branch. Protect the current draft from rejected, duplicate and delayed callbacks. Preserve R01a and Prototype, run both suites and stop for independent review and personal verification.
+- **What the AI produced** - One in-memory draft on ChapterRunState, guarded edits and completion, eight additional Edit Mode cases, a temporary Play Mode probe and verification evidence in Plan 03.
+- **Accepted** - The student approved R01b and authorized implementation only. Session 33 records the subsequent review and student verification.
+- **Changed (and why)** - Each edit creates a new snapshot so earlier callbacks cannot change a newer arrangement even on the same puzzle. The run copies values in and out and leaves their meaning to future puzzles. Replay can use the existing constructor.
+- **Rejected (and why)** - No student rejection recorded. The automatic recompile hook returned exit 7 because no Editor Pipeline instance was available. Unity batch verification used a disposable copy.
+- **Agent verification and limitations** - Unity 6000.3.28f1 compiled the copy. Targeted Edit Mode passed 20/20, full Edit Mode 32/32 and Play Mode 1/1 with no skips or inconclusive results. The legacy inventory rejection emitted its expected diagnostic. The isolated Console sample after loading Prototype showed zero errors and warnings. The temporary probe was removed. This session used automated checks in the disposable project. Manual Prototype verification and independent review followed separately. No Windows build was performed.
+- **How I verified it** - I ran all 32 Edit Mode tests in the original Unity project, and all passed. I manually tested the existing Prototype, including movement, interactions, dialogue, puzzles, location transitions, notebook functionality, completion and Replay. Everything worked as expected, with no unexpected Console errors or warnings. I also reviewed the independent review results and implementation scope.
+- **Time spent** - 30 min.
+
+## 2026-12-21 - Session 33 - Review R01b and record student verification
+
+- **Goal** - Check draft persistence, callback rejection, run isolation and Prototype compatibility against Spec 13 and Plan 03.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Independently review all five changed files, then record the student's original-project results separately from automated R01b evidence.
+- **What the AI produced** - A review of the acceptance criteria, Git fingerprints in chat, additional in-memory model checks and updates to [Plan 03](Plans/03-RunStateAndObjectives.md) and this log.
+- **Accepted** - The student confirmed completion of personal verification. Session 34 records the subsequent approval and verification of both suggestions.
+- **Changed (and why)** - Updated the R01-07 result to reflect the student's Prototype checks. The redesigned run reset remains covered at model level. Gameplay and test code were unchanged.
+- **Rejected (and why)** - No student rejection recorded. The initial review identified two test coverage improvements.
+- **Student-reported verification** - The original-project Edit Mode suite passed 32/32 with the expected `RejectedInventoryGrantDoesNotAddEvidence` diagnostic. All manual Prototype checks passed, including movement, dialogue, inspection, travel, measurement, notebook, completion and Replay. No unexpected Console errors or warnings occurred during gameplay.
+- **Agent verification and limitations** - The reviewer found no blocking defects. The 20 current model cases and 12 original R01a cases passed in memory. Additional checks passed for repeated values, rejected calls and fresh runs. The reviewer verified the saved Unity reports and source checksums. A later automatic rerun was blocked by the open Editor. The reviewer did not perform manual gameplay checks or verify integrated redesigned Replay.
+- **How I verified it** - I reviewed the independent review findings and confirmed that no blocking defects were identified. I ran all 32 Edit Mode tests in the original Unity project and manually verified the complete Prototype gameplay route, including Replay. I confirmed that all checks passed and no unexpected Console errors or warnings occurred during gameplay.
+- **Time spent** - 30 min.
+
+## 2026-12-21 - Session 34 - R01b test improvements and final review (draft)
+
+- **Goal** - Resolve the two review findings and verify R01b before commit.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Limit the fixes to test coverage, rerun verification, review the final changes and close out the documentation while preserving the student's prior Prototype results.
+- **What the AI produced** - One additional P2 test, stronger P3 assertions, a final review of the five task files and updated evidence in [Plan 03](Plans/03-RunStateAndObjectives.md).
+- **Accepted** - The student approved both test improvements. Final review passed all in-scope acceptance criteria with no unresolved findings.
+- **Changed (and why)** - The P2 test rejects the original snapshot after A → B → A even though its values match again. The P3 test checks draft identity, values and story state after every rejection so a later call cannot mask a mutation. Runtime and Prototype files were unchanged by these corrections.
+- **Rejected (and why)** - No student rejection recorded.
+- **Agent verification and limitations** - Unity 6000.3.28f1 recompiled successfully. The agent ran Edit Mode in the original Editor. Targeted tests passed 21/21 and the full suite passed 33/33 with no failures, skips or inconclusive cases. The Console showed only the expected inventory-rejection error and no warnings. The open Editor blocked a duplicate batch run, which produced no additional result. The same-session follow-up review confirmed both improvements. The student's earlier manual Prototype checks through Replay remain recorded in Sessions 32 and 33. No further gameplay run was performed.
+- **How I verified it** - I reviewed the two additional regression tests and confirmed that all 21 targeted and 33 full Edit Mode tests passed. I reviewed the final independent PASS verdict and confirmed that the documentation updates preserved my previous manual gameplay verification.
+- **Time spent** - 30 min.

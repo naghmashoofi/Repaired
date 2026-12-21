@@ -48,6 +48,31 @@ namespace Repaired.RunState
         public enum RepairComponent { GearAssembly, SpareConnectors, RepairedBoard, FinalModule }
         public enum ComponentStatus { Unavailable, Available, Fitted }
 
+        // Each recorded edit has a new identity, even if its values repeat.
+        public sealed class Draft
+        {
+            private readonly int[] values;
+
+            internal Draft(int[] values) => this.values = (int[])values.Clone();
+
+            public int[] CopyValues() => (int[])values.Clone();
+        }
+
+        private Puzzle draftPuzzle;
+        private Draft draft;
+
+        public Draft GetDraft(Puzzle puzzle) => puzzle == draftPuzzle ? draft : null;
+
+        // Pass the snapshot used for this edit, or null before the first edit.
+        public bool TryRecordDraft(Puzzle puzzle, Draft expected, int[] values)
+        {
+            if (values == null || !IsPuzzleEligible(puzzle) || expected != draft) return false;
+
+            draftPuzzle = puzzle;
+            draft = new Draft(values);
+            return true;
+        }
+
         public Milestone CurrentMilestone { get; private set; } = Milestone.AwaitingMaraIntroduction;
 
         public ObjectiveId CurrentObjective => CurrentMilestone switch
@@ -106,14 +131,14 @@ namespace Repaired.RunState
             TryAdvance(Milestone.AwaitingMaraIntroduction, Milestone.BirdInspectionAvailable);
 
         // Puzzle callers report success only after their own solution validation.
-        public bool TryCompleteBirdInspection() =>
-            TryAdvance(Milestone.BirdInspectionAvailable, Milestone.AwaitingIvoIntroduction);
+        public bool TryCompleteBirdInspection(Draft expected = null) =>
+            TryCompletePuzzle(Puzzle.BirdInspection, expected, Milestone.AwaitingIvoIntroduction);
 
         public bool TryFinishIvoIntroduction() =>
             TryAdvance(Milestone.AwaitingIvoIntroduction, Milestone.GearTestAvailable);
 
-        public bool TryCompleteGearTest() =>
-            TryAdvance(Milestone.GearTestAvailable, Milestone.AwaitingBakeryRetrieval);
+        public bool TryCompleteGearTest(Draft expected = null) =>
+            TryCompletePuzzle(Puzzle.GearTest, expected, Milestone.AwaitingBakeryRetrieval);
 
         public bool TryBeginBakeryRetrieval() =>
             TryAdvance(Milestone.AwaitingBakeryRetrieval, Milestone.BakeryRetrievalPending);
@@ -127,14 +152,14 @@ namespace Repaired.RunState
         public bool TryFinishElinIntroduction() =>
             TryAdvance(Milestone.AwaitingElinIntroduction, Milestone.ClockLockAvailable);
 
-        public bool TryCompleteClockLock() =>
-            TryAdvance(Milestone.ClockLockAvailable, Milestone.AwaitingElinConnectorHandoff);
+        public bool TryCompleteClockLock(Draft expected = null) =>
+            TryCompletePuzzle(Puzzle.ClockLock, expected, Milestone.AwaitingElinConnectorHandoff);
 
         public bool TryFinishElinConnectorHandoff() =>
             TryAdvance(Milestone.AwaitingElinConnectorHandoff, Milestone.CircuitRepairAvailable);
 
-        public bool TryCompleteCircuitRepair() =>
-            TryAdvance(Milestone.CircuitRepairAvailable, Milestone.RepairedBoardAvailable);
+        public bool TryCompleteCircuitRepair(Draft expected = null) =>
+            TryCompletePuzzle(Puzzle.CircuitRepair, expected, Milestone.RepairedBoardAvailable);
 
         public bool TryInstallRepairedBoard() =>
             TryAdvance(Milestone.RepairedBoardAvailable, Milestone.AwaitingMaraBoxConversation);
@@ -142,8 +167,8 @@ namespace Repaired.RunState
         public bool TryFinishMaraBoxConversation() =>
             TryAdvance(Milestone.AwaitingMaraBoxConversation, Milestone.SymbolLockAvailable);
 
-        public bool TryCompleteSymbolLock() =>
-            TryAdvance(Milestone.SymbolLockAvailable, Milestone.FinalModuleAvailable);
+        public bool TryCompleteSymbolLock(Draft expected = null) =>
+            TryCompletePuzzle(Puzzle.SymbolLock, expected, Milestone.FinalModuleAvailable);
 
         public bool CanCompleteFinalAssembly(bool isMaraPresent) =>
             isMaraPresent && CurrentMilestone == Milestone.FinalModuleAvailable;
@@ -155,6 +180,15 @@ namespace Repaired.RunState
         {
             if (CurrentMilestone >= fitted) return ComponentStatus.Fitted;
             return CurrentMilestone >= awarded ? ComponentStatus.Available : ComponentStatus.Unavailable;
+        }
+
+        private bool TryCompletePuzzle(Puzzle puzzle, Draft expected, Milestone next)
+        {
+            if (!IsPuzzleEligible(puzzle) || expected != draft) return false;
+
+            CurrentMilestone = next;
+            draft = null;
+            return true;
         }
 
         private bool TryAdvance(Milestone required, Milestone next)
