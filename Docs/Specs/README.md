@@ -6,6 +6,8 @@ Use the [HLD](../HLD.md), [MoSCoW backlog](../Backlog.md), and [detailed design 
 
 [Spec 13 · Run State and Objectives](13-RunStateAndObjectives.md) and [Plan 03](../Plans/03-RunStateAndObjectives.md) define the approved R01 foundation and its two implementation slices.
 
+[Spec 14 · Dialogue and Puzzle Handoff](14-DialogueAndPuzzleHandoff.md) and [Plan 04](../Plans/04-DialogueAndPuzzleHandoff.md) define the approved R02 requirements and three sequential tasks for the separate redesigned route. The student approved the plan on 2026-12-22. Gameplay implementation awaits separate authorization.
+
 ## Historical prototype baseline
 
 The [historical prototype backlog](https://github.com/naghmashoofi/Repaired/blob/94be9767851e22c6011162a50068e6296c160976/Docs/Backlog.md) records the pre-migration scope referenced by the prototype specifications.

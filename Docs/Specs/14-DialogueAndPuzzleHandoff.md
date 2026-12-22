@@ -1,0 +1,50 @@
+# R02 · Dialogue and Puzzle Handoff
+
+**Approved · 2026-12-22** — The student approved all 15 criteria and the R02a → R02b → R02c sequence in [Plan 04](../Plans/04-DialogueAndPuzzleHandoff.md). Only the documentation handoff is authorized. Each implementation task requires separate approval.
+
+## Goal
+
+Let the player follow a quiet exchange between Celestia and an NPC at their own pace, then start an eligible repair without talking to the NPC again. This covers the transition from conversation to investigation or solving in the [redesigned chapter](../HLD.md). The [backlog](../Backlog.md) also requires contextual revisits so the player can leave, investigate and return.
+
+**Confirmed controls and pacing.** E starts a nearby conversation. Only a mouse click on **Continue**, fixed near the bottom center, can advance it. Start at about four words per second. Use one soft, labeled synthetic placeholder with small pitch differences between speakers. Held walking input can resume when the last movement lock clears. E needs a fresh press after release.
+
+**Boundary.** Use the [design brief](../Repaired_Design_Brief.md) for tone and [Spec 13](13-RunStateAndObjectives.md) for progression. Prove R02 separately with temporary exchanges, the real run model and a stand-in puzzle panel. The playable Prototype keeps [its own dialogue rules](04-BasicDialogue.md).
+
+## Acceptance criteria
+
+| ID | Given / When / Then |
+| --- | --- |
+| R02-01 | Given an unlocked player near eligible targets, when the player presses E, then the displayed nearest target alone responds. If that target is an NPC, one conversation opens at line one. An exact tie still produces one response. Holding E, leaving range or targeting an inactive speaker cannot start another exchange. |
+| R02-02 | Given an authored sequence of speaker and text pairs, when each turn begins, then one simple, readable placeholder bubble appears above the current speaker, points toward them and follows their position on screen. Consecutive lines can use the same speaker. The NPC carries the exchange, Celestia replies briefly and the order never branches. |
+| R02-03 | Given a 1280×720 view, when the speakers switch sides or stand near either edge, then the entire bubble, wrapped text and fixed Continue button remain legible and on screen. The speaker is unambiguous. Text does not cover faces, the objective or the button. Split longer speech into short authored bubbles without dropping words. |
+| R02-04 | Given a fully visible bubble, when the player clicks Continue, then exactly one next bubble starts or the last line finishes the exchange once. A plain conversation closes. No choices, alternate final labels, Close or skip control appear. E, Esc, Enter, Space, clicking elsewhere and holding the mouse cannot advance or cancel. |
+| R02-05 | Given dialogue is opening, revealing or waiting, when the player holds A/D or either arrow or tries to use a door, NPC or object, then horizontal motion stops, the world prompt hides and no world action occurs. Vertical velocity and gravity remain under normal physics. |
+| R02-06 | Given dialogue closes or is torn down, when its locks are released, then other movement and interaction owners keep their respective locks. Held walking resumes only after the last movement lock clears. Held or simultaneous E cannot reopen dialogue or activate a nearby target. Once unlocked, the prompt follows the current target and a fresh E works. |
+| R02-07 | Given invalid content or missing required references, when opening is attempted, then one clear development diagnostic identifies the fault and no lock or pending finish remains. Given an active exchange, when a duplicate open is attempted, then the original continues unchanged. If its presenter or required speaker disappears before finish, the exchange ends safely without a story event. Re-entry starts at line one. |
+| R02-08 | Given a new bubble, when time passes, then whole words appear in order at the configured pace, initially about four per second. Preserve punctuation, spacing and the final line breaks throughout reveal. A complete line waits indefinitely for Continue. |
+| R02-09 | Given text is still appearing, when the player clicks Continue, then the rest of this bubble appears immediately and nothing advances. This includes the last bubble. Only a separate click that begins after full display can advance, finish or hand off. |
+| R02-10 | Given a timed reveal, when words appear, then short, quiet pulses from one clearly labeled placeholder accompany the words with a consistent slight pitch difference per speaker. No more pulses start while waiting. Instant reveal, interruption, close or transfer stops speech immediately without a burst for skipped words. Missing audio leaves the exchange playable. |
+| R02-11 | Given a required exchange with a designated puzzle, when the fully displayed last line finishes, then the caller reports its named conversation event once to the current run. Only an accepted event and an eligible, unfinished matching puzzle permit one immediate open. No extra E, click or world prompt intervenes. A conversation without a puzzle destination cannot open one just because it becomes eligible. |
+| R02-12 | Given a successful transfer, when the puzzle takes control, then it acquires both of its own locks before dialogue releases either of its locks. Only the puzzle is interactive. No movement, travel, world interaction, inherited click or held key reaches the new panel or world. Closing the puzzle releases only its locks and restores controls under R02-06. |
+| R02-13 | Given an NPC visit, when the caller checks the current run, then an early visit gives brief context without revealing future information or consuming the required exchange. Only an explicitly linked NPC revisit can resume an eligible unfinished puzzle after a short line, with its current draft or untouched initial state. Unrelated visits and visits about a solved puzzle give context only. No required introduction, reward or solve repeats. |
+| R02-14 | Given a rejected, duplicate, wrong-target or stale request, when it reaches the handoff, then no unintended panel opens and no additional story, component or draft change occurs. If the receiver fails after an accepted conversation, that event stands, temporary locks are released and the unfinished puzzle is recoverable through the short revisit. |
+| R02-15 | Given the merged Prototype, when its existing tests and route through Replay run, then its default build entry, movement, targeting, doors, dialogue, puzzles, notebook, unique linkage, report and reset still work. The redesigned UI never appears there. |
+
+## Edge cases
+
+- **One click, one result.** A press begun during reveal counts only toward revealing, even if the last word appears before mouse-up. Record whether the text was complete at pointer-down on Continue. Ignore keyboard submission even when the button has focus, releases from before opening and duplicate notifications for the same click. A receiving panel needs its own fresh input, including for dismissal. Never buffer world input.
+- **Readable lines.** Lay out the complete line before revealing it. Test a single word, punctuation, contractions, a wrapped line and a long turn split at a natural pause. Keep the bubble associated with its anchor when shifting it inward at an edge. Flag content that cannot fit for author correction.
+- **Interrupted conversation.** Continue is the only player action. Disabling or destroying the UI, losing a required anchor or replacing the run clears pending work, audio and only the closing owner's locks. Bind each finish to its conversation instance and run. Ignore delayed clicks and callbacks from a previous exchange, even at the same milestone.
+- **Guarded handoff.** Check the intended receiver, run and milestone before reporting a required finish. A rejected finish never falls through to the revisit path. Recheck the exact puzzle after acceptance and before opening. If opening fails, report the configuration failure once and unwind any partial acquisition. Never undo accepted progression or clear a draft.
+- **Revisits.** A remembered clue can recur naturally in a short exchange. Required clues must still reach players who skipped optional visits. The caller selects the context from the run. Dialogue keeps no separate completion flags, awards no parts and never edits a puzzle draft.
+
+## Examples
+
+- **Presentation fixture only.** A test NPC makes an observation in two short bubbles, Celestia briefly acknowledges it, then the NPC offers to help. The button stays still as the bubble changes speaker. This exercise supplies no chapter script.
+- **Ivo → P2.** The first click during the final reveal shows the remaining words. The next click allows `TryFinishIvoIntroduction()`. Success makes `GearTest` eligible. The stand-in opens directly. After closing and returning, a short line leads back to the same attempt without sending that event again.
+- **Elin → P3.** P4 success already granted connectors. Only the subsequent accepted `TryFinishElinConnectorHandoff()` enables `CircuitRepair`. The stand-in opens once and connectors stay available. A late P4 callback cannot replace it.
+- **No automatic destination.** Finishing Mara's opening can enable bird inspection while leaving the player free to approach the bird. Eligibility alone never selects a panel.
+
+## Out of scope
+
+The full script and clue wording, story triggers and shop interiors, street or camera work, individual puzzle interfaces, solutions and route wiring, retrieval, HUD, Replay integration and build cutover stay with their [roadmap tasks](../Plans/02-RepairedRedesignMigration.md#redesign-roadmap). Final art, singing, recordings, music and production sound belong to HA04. Exclude choices, branching tools, voice acting, conversation history, hints, new inventory UI, saves and a general dialogue or puzzle framework. Preserve Prototype, its tests and its existing progression and inventory.
