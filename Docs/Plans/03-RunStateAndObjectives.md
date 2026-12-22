@@ -45,7 +45,7 @@ The student passed all 32 physical gameplay checks at 1280×720 in the existing 
 - **Backlog and milestone** — [Must · persistent partial puzzle state and unique awards](../Backlog.md), [R01 foundation](02-RepairedRedesignMigration.md#redesign-roadmap) for redesigned chapter integration. R01b was outside the completed HA03 submission.
 - **Dependencies** — R00 and R01a merged through PRs #3 and #4. Planning baseline is local `main` at HA03 closeout `616d32ea0138ac94a978ce453787835d22904859`. Recheck the current main revision and working tree before implementation. Preserve unrelated work, including the existing untracked `.vsconfig`.
 - **Scope** — Extend [ChapterRunState](../../Assets/Scripts/Progression/RunState/ChapterRunState.cs) and [ChapterRunStateTests](../../Assets/Tests/EditMode/ChapterRunStateTests.cs) in their existing assemblies. Keep documentation to Spec 13, Plan 03 and the [Dev Log](../DevLog.md).
-- **Status** — Implemented on `codex/r01b-puzzle-drafts-and-run-reset`. **Final review passed.** Both approved test improvements are verified. Student verification is complete. Git handoff is pending.
+- **Status** — Completed on `codex/r01b-puzzle-drafts-and-run-reset` and merged to `main` on 2026-12-21 through [PR #6](https://github.com/naghmashoofi/Repaired/pull/6). Merge `f4a6078b7a894cf8594090d6d841c72d71d7bd3c` has the same tree as feature commit `3bef596e612b378839dc992fb78642f63cd24b98`. **Final review passed.** Both approved test improvements are verified. Student verification is complete.
 - **Open decisions** — None blocking R01b. Puzzle data and rules, controls, presentation and Replay destination stay with their later tasks.
 
 ### Approved approach
