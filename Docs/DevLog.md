@@ -568,3 +568,110 @@ While the mechanics worked as intended, I identified several weaknesses in the o
 - **Agent verification and limitations** - Local main and origin/main matched. The branch switch preserved all six original working files byte for byte. The intervening merge changed no gameplay code or tests. A read-only inspection triggered the scene guard and was retried without the protected pattern. Automatic recompile hooks reported exit 0. All 15 criteria map to the plan. Codex checked the local links, roadmap anchor, GitHub PR references and historical backlog path. Session 37 results are historical. No R02 implementation, Edit Mode suite, Play Mode, Console or Windows build verification was performed in this session.
 - **How I verified it** - I reviewed the revalidated R02 specification and task plan, including all 15 acceptance criteria, edge cases, implementation boundaries and verification methods. I approved the three sequential implementation tasks and the documentation-only handoff. I also reviewed the reported documentation consistency, link validation and file preservation results.
 - **Time spent** - 30 min.
+
+## 2026-12-23 - Session 39 - Implement R02a speaker bubbles
+
+- **Goal** - Read and close one conversation in isolation while preserving the playable Prototype.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Implement only R02a from the approved baseline, verify R02-01 through R02-07 and R02-15, preserve existing work and stop before review.
+- **What the AI produced** - Codex created the task branch, ChapterLine, ChapterDialogue, a mouse-only ChapterContinue control, an Editor-authored prefab, 12 retained Edit Mode cases and [Plan 04 evidence](Plans/04-DialogueAndPuzzleHandoff.md). It used temporary Editor tooling and a Play Mode caller and removed both with their metadata.
+- **Accepted** - The student authorized implementation of R02a only. The student confirmed the fixture and Prototype checks. Independent review and merge remain pending.
+- **Changed (and why)** - The presenter snapshots the lines, follows speaker anchors, validates content before locking and binds each advance to its opening and line. Independent locks reuse the existing player components. The preview test needs explicit canvas dimensions and the movement probe needs a physics step before sampling.
+- **Rejected (and why)** - No new student rejection recorded. Reveal, speech sounds, puzzle handoff, chapter placement and changes to Prototype remain outside this task.
+- **Manual verification setup** - At the student's request, Codex recreated the four-line visitor exchange for physical testing in the unsaved R02a Manual Test Play Mode scene. The Editor reported one active scene, a working input module, the [E] Talk to visitor prompt and zero live Console errors or warnings.
+- **Student-reported verification** - The student confirmed the requested conversation controls and behavior in the fixture, readable text, good bubble and Continue placement, and working door and object interactions after closing. The student also confirmed that all five visual checks passed at both the left and right edges and was satisfied with the placeholder appearance.
+- **Edge setup** - Codex added temporary left and right view controls in Play Mode and checked the pointer positions and stationary Continue control at 1280×720. After the student confirmed both views, Codex stopped Play Mode, discarded the unsaved fixture and removed R02ManualTarget and its metadata. The automatic compile hook returned HTTP 400 during cleanup. Direct Pipeline verification reported up_to_date, no compilation failure and zero live Console errors or warnings. The saved Prototype scene was open in Edit Mode with no unsaved changes.
+- **Agent verification and limitations** - Unity 6000.3.28f1 compiled without C# errors or warnings. After an initial 8/9 preview test run and a premature movement sample, the corrected checks passed. Final targeted Edit Mode passed 12/12 and full Edit Mode 45/45 with no skips or inconclusive results. The 1280×720 Play Mode probe completed 112 assertions including Prototype through Replay. Codex inspected both edge captures. Expected validation and legacy inventory diagnostics and a CLI Console query incompatibility are recorded in Plan 04. A separate post-cleanup Prototype load and stop showed zero live Console errors and warnings. Input was simulated, with positioning near targets and direct measurement field entry. The agent did not perform physical input checks, a Windows build or independent review.
+- **How I verified it** - I completed all 48 manual Prototype regression checks successfully, including physical keyboard and mouse input, manual measurement entry, travel between locations, completion, Replay, startup input safeguards and final Console inspection. I encountered no unexpected problems.
+- **Time spent** - 30 min.
+
+## 2026-12-23 - Session 40 - Independent R02a review
+
+- **Goal** - Check the 15 R02a files against Spec 14, Plan 04 and the approved baseline.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Independently evaluate the code and supplied evidence, rerun safe checks externally and stop on findings without changing the repository.
+- **What the AI produced** - A failed review with a confirmed input lock defect (F01) and an unresolved opening-frame mouse check (F02). No approval manifest was issued.
+- **Accepted** - The student subsequently authorized a narrow correction and a conditional F02 fix.
+- **Changed (and why)** - The review stayed read-only. This entry was recorded during the authorized follow-up.
+- **Rejected (and why)** - The original passing suite did not establish safe behavior with a missing click action.
+- **Agent verification and limitations** - All 15 files matched the package. The external suite passed 45/45 despite unrelated tooling import failures on long paths. A separate Play Mode diagnostic reproduced F01. The fresh-click control failed, leaving F02 inconclusive. Session 39 records the student's earlier checks.
+- **How I verified it** - I reviewed the failed independent review. F01 showed that a missing Left Click action could leave both controls locked. F02 remained open because the reviewer's fresh-click control did not advance the conversation.
+- **Time spent** - Approximately 30 minutes.
+
+## 2026-12-23 - Session 41 - Correct R02a input validation and opening clicks
+
+- **Goal** - Prevent unusable dialogue input from stranding the player and verify both opening orders on the existing branch.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Reproduce F01 before editing. Investigate F02 with real UI processing and a working positive control. Retain regression coverage and preserve external probes, commands and results.
+- **What the AI produced** - Corrections to ChapterDialogue and ChapterContinue, seven additional ChapterDialogueTests cases, external before-and-after probes, a rebuilt Prototype route and updated [Plan 04](Plans/04-DialogueAndPuzzleHandoff.md) evidence.
+- **Accepted** - The student authorized only F01 and a reproduced F02. Student retesting followed in Session 42. Another independent review remains pending.
+- **Changed (and why)** - The original presenter opened without Left Click and retained both locks after input loss. It now validates the active module and paired mouse actions before locking and during dialogue. The original player-first opening skipped line one on simultaneous mouse release. Continue now ignores presses delivered on its opening frame.
+- **Rejected (and why)** - No changes to shared input owners, Prototype, the prefab, progression or later tasks were needed.
+- **Agent verification and limitations** - Unity 6000.3.28f1 passed 19/19 targeted and 52/52 full Edit Mode tests. The 1280×720 Play Mode run passed 161 checks through Replay. Four intentional input errors and zero warnings appeared in the Editor Console. Plan 04 records earlier compiler, timing, graphics and licensing issues. The probe simulated input and assigned measurement text directly. No Windows build or repeated independent review was performed.
+- **How I verified it** - I reviewed F01 and F02 and approved a narrow correction. I authorized the F01 fix and required a working fresh-click control and reproduction of F02 before changing opening-frame behavior. I completed the physical checks in Session 42.
+- **Time spent** - Approximately 30 minutes.
+
+## 2026-12-25 - Session 42 - Manually retest corrected R02a and Prototype
+
+- **Goal** - Verify dialogue controls and recovery with physical input, then complete the original Prototype through Replay.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Recreate the unsaved fixture, guide one check at a time, remove the fixture and prepare Prototype for final regression. Finalize the documentation and prepare evidence for a fresh review.
+- **What the AI produced** - Codex created a temporary Editor-only helper and runtime fixture, guided the checks, removed the helper and metadata, captured the Editor state and packaged the evidence for review.
+- **Accepted** - I confirmed 8/8 corrected dialogue checks and 48/48 final Prototype checks. A fresh independent review and PR completion remain pending.
+- **Changed (and why)** - Temporary number keys let me remove and restore UI actions even when mouse input was unavailable. Codex updated the Dev Log and [Plan 04](Plans/04-DialogueAndPuzzleHandoff.md) to distinguish these checks from Session 39.
+- **Rejected (and why)** - No new rejection recorded. No persistent changes to the game or tests were needed.
+- **Agent verification and limitations** - The correction run compiled successfully and passed 52/52 Edit Mode tests and 161/161 automated Play Mode assertions. After my manual Replay, Codex observed only Prototype at 1280×720 in the Repair Shop with the initial objective, no linkage or clue and no chapter presenter or temporary helper. The live Console showed zero errors and warnings. Earlier history included two rejected Point openings ten seconds apart, one rejected Left Click opening and Visual Studio messaging warnings about UDP port 56890. Recompile requests returned HTTP 400 during reloads. Direct Pipeline checks confirmed successful compilation. Codex stopped Play Mode without saving and verified a clean Prototype scene and zero live errors or warnings in Edit Mode. All 15 task files matched the correction package before the documentation update.
+- **How I verified it** - I used the physical keyboard and mouse. Normal clicks advanced one line. Holding the mouse before E or pressing both together did not skip the first line. Removing either Point or Left Click rejected opening and interrupted an active conversation without finishing it. After restoring input I used the door and object and restarted at line one. Held movement resumed after closing and E required a fresh press. Both screen edges were readable and the bubble followed the correct speaker. In Prototype I checked movement, targeting, notebook priority, cancellation, diagnosis, travel and the original UI. I typed 10 and then 12, verified the reward was unique and the notebook retained the clue, reported to Mara and checked completion, Replay, held-key safeguards and reset. No R02a bubbles appeared in Prototype. I saw no unexpected Console errors or warnings.
+- **Time spent** - Approximately 30 minutes.
+
+## 2026-12-25 - Session 43 - Second independent review of R02a
+
+- **Goal** - Review the F01 and F02 corrections before PR handoff.
+- **Model** - ChatGPT/Codex.
+- **Key prompts** - Check the reviewed files and challenge the input safeguards with a working mouse control.
+- **What the AI produced** - The reviewer reported FAIL (F01-R, R02-07). An enabled Point action bound to the correct mouse could still turn every position into zero. Dialogue stayed open with movement and interaction locked and also accepted a new opening with that configuration.
+- **Accepted** - The reviewer verified the original missing and disabled action cases (F01) and opening-frame protection (F02). F01-R left R02-07 unsatisfied and blocked handoff.
+- **Changed (and why)** - Handoff remained blocked because valid control resolution alone could miss an unusable action.
+- **Rejected (and why)** - The earlier results could not establish safety for processed input.
+- **Agent verification and limitations** - Historical independent review evidence records 52/52 Edit Mode tests and 161 Play Mode checks passing. The first audit wrapper mishandled expected logs. AssertPoint then passed the fresh-click control but failed after 25 checks (exit 2). Three fresh clicks missed Continue. Restoring standard Point and resetting the presenter recovered input. The reviewer made no checkout changes.
+- **How I verified it** - I accepted the failed review as the reason to investigate processed Point and approved planning a narrowly scoped correction.
+- **Time spent** - Approximately 30 minutes.
+
+## 2026-12-25 - Session 44 - Investigate F01-R and agree on supported input
+
+- **Goal** - Define a bounded correction for unusable Point and Left Click configurations.
+- **Model** - ChatGPT/Codex.
+- **Key prompts** - Investigate without edits, propose a compatibility policy and plan reproduction, regression and targeted manual checks.
+- **What the AI produced** - Codex proposed checking action configuration, effective bindings and the resolved mouse before entry and throughout dialogue. The policy preserves the default and project UI bindings, including optional Pen, Touch and XR paths.
+- **Accepted** - The student approved the four-file correction and verification plan, including testing the EventSystem’s actual DefaultInputActions and the project’s configured input asset. Arbitrary custom processing and general rebinding support were outside the contract.
+- **Changed (and why)** - The proposed checks cover both actions because either can prevent a valid click.
+- **Rejected (and why)** - A stationary pointer or released button is valid. Inferring a fault from inactivity or adding a timeout would change normal reading behavior.
+- **Agent verification and limitations** - Read-only investigation and planning. No correction or new gameplay pass claimed in this session.
+- **How I verified it** - I approved the bounded contract, the four named files and the requirement to check both real input assets.
+- **Time spent** - Approximately 30 minutes.
+
+## 2026-12-25 - Session 45 - Correct F01-R and verify dialogue input
+
+- **Goal** - Reject unsupported UI actions before opening and safely interrupt dialogue if either action becomes unsupported.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Reproduce AssertPoint first, implement the approved contract, rerun automation and prepare five targeted physical-input checks.
+- **What the AI produced** - Codex updated ChapterDialogue, added 23 Edit Mode cases, updated Plan 04 and drafted these entries. The external F01R-Dec25 evidence includes source, commands, logs, XML, fingerprints and patches. The manual helper lives only in a disposable project.
+- **Accepted** - The approved scope covers input validation and regression evidence. At this stage, student checks and a third independent review were pending.
+- **Changed (and why)** - The existing guard checks effective binding paths and overrides, action type, declared layout, processors, interactions and matching enabled mouse controls. Existing interruption releases only dialogue's locks and suppresses completion.
+- **Rejected (and why)** - F02, shared inputs, Prototype and Spec 14 stayed unchanged. This check cannot diagnose external input interference.
+- **Agent verification and limitations** - Unity 6000.3.28f1 compiled. All 15 starting fingerprints matched. The reviewer’s unchanged AssertPoint probe passed the fresh-click control, then reproduced both retained locks, three missed clicks and an invalid opening (exit 2). After correction the wrapper expected the rejection error. All 26/26 assertions passed (exit 0), including silent interruption, rejection and fresh-click recovery. Targeted Edit Mode passed 42/42 and full passed 75/75. Play Mode passed 161/161 including Prototype through Replay and both F02 orders. Two extended attempts exited 2 before the Left Click diagnostic because they sampled after yielding. Sampling in the same input update gave 78/78, including real default and project actions, both processed faults, independent locks and recovery. The warmed validator allocated zero measured managed bytes over 10,000 calls. The regression, AssertPoint retest and extended probe logged 4, 5 and 6 expected rejection errors respectively with zero warnings. Successful runs exited 0. Counts overlap and must be read separately. The original Editor showed a VS messaging warning. The disposable Editor logged a Unity Search indexing exception at startup. Direct fixture startup and a live check confirmed both actions ready. Session 42's 8/8 and 48/48 remain historical. The five targeted checks followed in Session 46.
+- **How I verified it** - I authorized the correction and automated verification. My physical checks of the corrected implementation are recorded in Session 46.
+- **Time spent** - Approximately 30 minutes.
+
+## 2026-12-25 - Session 46 - Verify F01-R with physical input and clean up
+
+- **Goal** - Check the corrected input handling and recovery in the unsaved fixture, then restore the Editor safely.
+- **Model** - ChatGPT/Codex, based on GPT-6.
+- **Key prompts** - Guide five checks individually, assess the timing observed in Check 5A, inspect the final state, clean up and prepare the third review package.
+- **What the AI produced** - Codex compared the timing with ChapterContinue and regression assertions 23–34, recorded the inspection in the external F01R-Dec25-evidence-cleanup/inspection.md, finalized these records and prepared evidence for fresh review.
+- **Accepted** - I confirmed all five targeted checks and authorized documentation finalization. Third independent review, commit, push, PR and merge are pending.
+- **Changed (and why)** - Only the Dev Log and Plan 04 needed finalization. The physical checks supplement Session 45’s automated Prototype run through Replay. The earlier 48/48 manual Prototype result belongs to Session 42.
+- **Rejected (and why)** - No timing change was warranted. The opening frame ignores a simultaneous press. A fresh click after opening is valid. No full manual Prototype run was repeated after F01-R.
+- **Agent verification and limitations** - Codex observed Completed / Opens 12 / Finishes 10, Point OK / Left Click OK and the Inspect object prompt. Two interruptions explain the difference. The Console showed the two expected binding processor errors, the known Unity Search startup exception and zero warnings. Codex exited Play Mode without saving, confirmed the temporary scene was gone and moved the helper and metadata outside the project. All 113 disposable asset files matched the checkout. The disposable Editor had zero live errors and warnings after cleanup and closed normally. The original Editor remained open on clean Prototype with zero errors and one known Visual Studio UDP port 56890 warning. Cleanup preserved all 15 task fingerprints, .vsconfig and Git status.
+- **How I verified it** - I used the physical mouse to advance one line per click and checked speaker changes and movement. I tested Zero Point and Zero Left Click separately. Each rejected opening with one expected error and silently interrupted the final line without finishing. After restoring input I used the door and object, restarted on line one and completed the conversation with controls restored. In Check 5A, simultaneous E and mouse-down repeatedly left line one visible after release. When I pressed E first and clicked after the line appeared, release advanced exactly one line. In 5B, held D resumed movement on closing and held E did nothing until I released and pressed it again. I saw no unexpected errors or warnings.
+- **Time spent** - Approximately 30 minutes.
