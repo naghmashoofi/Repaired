@@ -27,7 +27,31 @@ Use Unity Editor operations or Editor tooling for the prefab and temporary objec
 - **Scope** — Add the small presenter and line data under `Assets/Scripts/Dialogue/Chapter/`, a reusable `Assets/Prefabs/Dialogue/ChapterDialogue.prefab` and `Assets/Tests/EditMode/ChapterDialogueTests.cs` with corresponding Unity metadata. Use a test caller for the NPC. Author the bubble and button through the Editor. Use complete lines in this first isolated slice. R02b adds reveal and sound. R02c adds run-aware handoff.
 - **Dependencies** — Merged R01, approved specification and plan, explicit R02a implementation authorization.
 - **Proposed branch** — `codex/r02a-speaker-bubbles`
-- **Completion status** — Implementation complete. Both independent reviews failed. F01, F02 and F01-R have been corrected and verified in implementation testing. R02-01 through R02-07 and the applicable R02-15 checks have passing evidence. Third independent review, student commit and push, PR and merge remain pending. Windows build verification is deferred.
+- **Completion status** — **Complete and merged on 2026-12-25** via [PR #9](https://github.com/naghmashoofi/Repaired/pull/9). The first two independent reviews failed. Approved corrections resolved F01, F02 and F01-R. The third independent review passed all eight applicable criteria (R02-01 through R02-07 and R02-15). R02b and R02c remain planned and each requires separate implementation authorization.
+
+### Final review and merge evidence · 2026-12-25
+
+The student staged and verified the changes, committed and pushed the approved implementation, authorized the draft PR and personally reviewed and merged it. Pre-PR and post-merge integrity verification passed. All 15 approved paths, normalized Git blobs and file modes were preserved. The reviewed diff contained 1,419 insertions and 11 deletions.
+
+- Previous main (first parent) — `6286d4ec06c77e85049c223344a4933c899cbe0e`
+- Approved implementation (second parent) — `a1577685a351000932b6dbd6a15ab9cb87dd93b8`
+- Merge commit — `1940abae53aad64143a27d5ae7b71c19d43a610c`
+- Identical implementation and merge tree — `b173d2a9969938b391a8ed24b6d9f805d09e4b52`
+
+Codex fast-forwarded local main and confirmed that HEAD, main, origin/main and live GitHub main matched the merge commit. The identical trees made a gameplay rerun solely for the merge unnecessary. The automated counts below overlap and must be read separately.
+
+| Verification | Result | Evidence |
+| --- | --- | --- |
+| Targeted Edit Mode | 42/42 | Automated tests |
+| Complete Edit Mode | 75/75 | Automated tests including the targeted suite |
+| Corrected AssertPoint | 26/26 | Automated reproduction assertions |
+| Automated Play Mode regression | 161/161 | Dialogue and Prototype through Replay |
+| Extended F01-R | 78/78 | Automated input and recovery assertions |
+| Latest targeted student verification | 5/5 | Physical input, Session 46 |
+| Historical manual dialogue verification | 8/8 | Student-confirmed, Session 42 |
+| Historical manual Prototype regression | 48/48 | Student-confirmed, Session 42 |
+
+The full manual Prototype regression was not repeated after F01-R. Input validation remains bounded to the approved compatibility contract. Codex observed zero Unity errors and one known Visual Studio UDP messaging warning after synchronization, with no demonstrated gameplay impact. Windows build verification remains deferred. Final chapter integration remains future work.
 
 ### F01-R correction evidence · 2026-12-25
 
