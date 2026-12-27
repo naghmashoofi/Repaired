@@ -246,6 +246,209 @@ namespace Repaired.Tests
             }
         }
 
+        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
+        private Component Reveal => text.GetComponent(Runtime("ChapterCharacterReveal"));
+        private bool Complete => (bool)Reveal.GetType().GetProperty("Complete", Private).GetValue(Reveal);
+        private bool Elapse(double seconds) =>
+            (bool)Reveal.GetType().GetMethod("Tick", Private).Invoke(Reveal, new object[] { seconds });
+
+        private void Advance()
+        {
+            Elapse(60);
+            Assert.IsTrue(Complete);
+            Click();
+        }
+
+        [TestCase(22f, 22)]
+        [TestCase(23f, 23)]
+        [TestCase(24f, 24)]
+        [TestCase(25f, 25)]
+        [TestCase(0f, 24)]
+        [TestCase(-1f, 24)]
+        [TestCase(21.9f, 24)]
+        [TestCase(25.1f, 24)]
+        [TestCase(float.NaN, 24)]
+        [TestCase(float.PositiveInfinity, 24)]
+        [TestCase(float.NegativeInfinity, 24)]
+        public void ImmediateFirstCharacterAndUnscaledDeadlines(float configured, int rate)
+        {
+            Reveal.GetType().GetField("charactersPerSecond", Private).SetValue(Reveal, configured);
+            Assert.IsTrue(Open((npc, new string('a', 25))));
+            Assert.AreEqual(4, VisibleVertices());
+            Elapse(0.012);
+            Elapse(0.318);
+            Assert.AreEqual(4 * (1 + (int)(0.33 * rate)), VisibleVertices());
+            Elapse(24.0 / rate - 0.331);
+            Assert.IsFalse(Complete);
+            Elapse(0.001);
+            Assert.IsTrue(Complete);
+            Assert.IsFalse(Elapse(3600));
+            Assert.Zero(finishes);
+        }
+
+        [TestCase("A,B", 2, 100)]
+        [TestCase("A.B", 2, 180)]
+        [TestCase("A!B", 2, 180)]
+        [TestCase("A?B", 2, 180)]
+        [TestCase("A...B", 4, 300)]
+        [TestCase("A…B", 2, 300)]
+        [TestCase("A?!B", 3, 360)]
+        [TestCase("I'm", 2, 0)]
+        [TestCase("A  B\nC", 5, 0)]
+        [TestCase("  A.  ", 1, 0)]
+        [TestCase("A...", 3, 0)]
+        [TestCase("e\u0301B", 1, 0)]
+        public void ExactFinalDeadline(string line, int intervals, int extraMs)
+        {
+            Assert.IsTrue(Open((npc, line)));
+            Elapse(intervals / 24.0 + extraMs / 1000.0 - 0.0001);
+            Assert.IsFalse(Complete);
+            Elapse(0.0001);
+            Assert.IsTrue(Complete);
+            Assert.AreEqual(line, text.text);
+            Click();
+            Assert.AreEqual(1, finishes);
+        }
+
+        private int VisibleVertices()
+        {
+            using var mesh = new VertexHelper();
+            typeof(Text).GetMethod("OnPopulateMesh", Private, null, new[] { typeof(VertexHelper) }, null)
+                .Invoke(text, new object[] { mesh });
+            ((BaseMeshEffect)Reveal).ModifyMesh(mesh);
+            var vertex = new UIVertex();
+            int count = 0;
+            for (int i = 0; i < mesh.currentVertCount; i++)
+            {
+                mesh.PopulateUIVertex(ref vertex, i);
+                if (vertex.color.a > 0) count++;
+            }
+            return count;
+        }
+
+        [Test]
+        public void VisibleGeometryPreservesSpacesAndCombinedCharacters()
+        {
+            Assert.IsTrue(Open((npc, "  A  e\u0301\nB  ")));
+            int initial = VisibleVertices();
+            Assert.AreEqual(4, initial);
+            Elapse(2.0 / 24);
+            Assert.AreEqual(initial, VisibleVertices());
+            Elapse(1.0 / 24);
+            int accent = VisibleVertices();
+            Assert.Greater(accent, initial);
+            Elapse(1.0 / 24);
+            Assert.AreEqual(accent, VisibleVertices());
+            Elapse(1.0 / 24);
+            Assert.AreEqual(accent + 4, VisibleVertices());
+            Assert.IsTrue(Complete);
+        }
+
+        [Test]
+        public void SpeechCountsOnlyLettersAndDiscardsCatchUpDebt()
+        {
+            Assert.IsTrue(Open((npc, "A 1'b,c!defghij"), (player, "abcdefghij")));
+            int letters = 1;
+            for (int i = 1; i < text.text.Length; i++)
+            {
+                bool expected = char.IsLetter(text.text[i]) && ++letters % 5 is 2 or 0;
+                double pause = text.text[i - 1] switch { ',' => 0.10, '!' => 0.18, _ => 0 };
+                Assert.AreEqual(expected, Elapse(1.0 / 24 + pause), "Index " + i);
+            }
+            Assert.IsTrue(Complete);
+            Click();
+            Assert.IsTrue(Elapse(2));
+            Assert.IsTrue(Complete);
+            Assert.IsFalse(Elapse(1));
+        }
+
+        [TestCase(0)]
+        [TestCase(0.10)]
+        [TestCase(0.44)]
+        public void RevealPressCannotAdvanceEvenWhenReleasedAfterCompletion(double pressTime)
+        {
+            Assert.IsTrue(Open((npc, "A...B"), (npc, "A...B"), (player, "A...B")));
+            for (int i = 0; i < 3; i++)
+            {
+                Elapse(pressTime);
+                Assert.IsFalse(Complete);
+                ExecuteEvents.Execute(next, click, ExecuteEvents.pointerDownHandler);
+                Elapse(1);
+                ExecuteEvents.Execute(next, click, ExecuteEvents.pointerUpHandler);
+                ExecuteEvents.Execute(next, click, ExecuteEvents.pointerClickHandler);
+                ExecuteEvents.Execute(next, click, ExecuteEvents.pointerClickHandler);
+                Assert.IsTrue(Complete);
+                Assert.Zero(finishes);
+                Click();
+            }
+            Assert.AreEqual(1, finishes);
+        }
+
+        [Test]
+        public void InstantRevealIsSilentAndSeparateFromAdvance()
+        {
+            Assert.IsTrue(Open((npc, "A,B"), (player, "Answer.")));
+            Elapse(0.08);
+            Assert.AreEqual(8, VisibleVertices());
+            Click();
+            Assert.IsTrue(Complete);
+            Assert.IsFalse(Elapse(5));
+            Assert.AreEqual("A,B", text.text);
+            Click();
+            Assert.AreEqual(4, VisibleVertices());
+            Click();
+            Assert.Zero(finishes);
+            Assert.IsTrue(Complete);
+            Click();
+            Assert.AreEqual(1, finishes);
+        }
+
+        [TestCase(1.05f, 1.05f)]
+        [TestCase(0f, 1f)]
+        [TestCase(-1f, 1f)]
+        [TestCase(10f, 1f)]
+        [TestCase(float.NaN, 1f)]
+        [TestCase(float.PositiveInfinity, 1f)]
+        [TestCase(float.NegativeInfinity, 1f)]
+        public void PitchFollowsAnchorAcrossExchanges(float configured, float expected)
+        {
+            var voice = player.gameObject.AddComponent(Runtime("ChapterSpeakerVoice"));
+            voice.GetType().GetField("pitch", Private).SetValue(voice, configured);
+            var source = presenter.GetComponent<AudioSource>();
+            Assert.IsTrue(Open((npc, "N"), (player, "P")));
+            Assert.IsTrue(Complete);
+            Assert.AreEqual(1f, source.pitch, 0.001f);
+            Click();
+            Assert.AreEqual(expected, source.pitch, 0.001f);
+            Click();
+            Assert.IsTrue(Open((player, "P"), (npc, "N")));
+            Assert.AreEqual(expected, source.pitch, 0.001f);
+            Click();
+            Assert.AreEqual(1f, source.pitch, 0.001f);
+            Click();
+            Assert.AreEqual(2, finishes);
+        }
+
+        [TestCase("clip")]
+        [TestCase("source")]
+        [TestCase("disabled")]
+        public void PlaceholderIsConfiguredButOptional(string missing)
+        {
+            var source = presenter.GetComponent<AudioSource>();
+            Assert.AreEqual(1, presenter.GetComponentsInChildren<AudioSource>(true).Length);
+            Assert.AreEqual("ChapterSpeechPulse_Placeholder", source.clip.name);
+            Assert.That(source.clip.length, Is.InRange(0.05f, 0.07f));
+            Assert.AreEqual(0.10f, source.volume, 0.001f);
+            Assert.IsFalse(source.loop || source.playOnAwake);
+            Assert.Zero(source.spatialBlend);
+            if (missing == "clip") source.clip = null;
+            if (missing == "disabled") source.enabled = false;
+            if (missing == "source") UnityEngine.Object.DestroyImmediate(source);
+            Assert.IsTrue(Open((npc, "Test")));
+            Advance();
+            Assert.AreEqual(1, finishes);
+        }
+
         [Test]
         public void PressDeliveredOnOpeningFrameCannotAdvanceOnLaterRelease()
         {
@@ -253,13 +456,14 @@ namespace Repaired.Tests
             var control = next.GetComponent(Runtime("ChapterContinue"));
             // Preview scenes have no player loop. Model delivery either side of the frame boundary.
             var opened = control.GetType().GetField("openedFrame", BindingFlags.NonPublic | BindingFlags.Instance);
+            Elapse(1);
             opened.SetValue(control, Time.frameCount);
             ExecuteEvents.Execute(next, click, ExecuteEvents.pointerDownHandler);
             opened.SetValue(control, Time.frameCount - 1);
             ExecuteEvents.Execute(next, click, ExecuteEvents.pointerUpHandler);
             ExecuteEvents.Execute(next, click, ExecuteEvents.pointerClickHandler);
             Assert.AreEqual("First", text.text);
-            Click();
+            Advance();
             ExecuteEvents.Execute(next, click, ExecuteEvents.pointerClickHandler);
             Assert.AreEqual("Second", text.text);
             Assert.Zero(finishes);
@@ -274,17 +478,17 @@ namespace Repaired.Tests
             Assert.AreEqual("Listen.", text.text);
             var bubble = (RectTransform)text.transform.parent;
             float left = bubble.anchoredPosition.x;
-            Click();
+            Advance();
             Assert.AreEqual("It's quiet.", text.text);
             Assert.AreEqual(left, bubble.anchoredPosition.x);
-            Click();
+            Advance();
             Assert.AreEqual("Yes.", text.text);
             Assert.Greater(bubble.anchoredPosition.x, left);
-            Click();
+            Advance();
             Assert.AreEqual("I'll help.", text.text);
             Assert.AreEqual(left, bubble.anchoredPosition.x);
             Assert.Zero(finishes);
-            Click();
+            Advance();
             Assert.AreEqual(1, finishes);
             Assert.IsFalse(next.activeSelf);
         }
@@ -297,20 +501,56 @@ namespace Repaired.Tests
             ExecuteEvents.Execute(next, click, ExecuteEvents.submitHandler);
             ExecuteEvents.Execute(next, click, ExecuteEvents.pointerClickHandler);
             Assert.AreEqual("First", text.text);
-            Click();
+            Advance();
             ExecuteEvents.Execute(next, click, ExecuteEvents.pointerClickHandler);
             Assert.AreEqual("Second", text.text);
             Assert.Zero(finishes);
             var control = next.GetComponent(Runtime("ChapterContinue"));
-            var old = (Action)control.GetType().GetField("advance",
+            var old = (Action<bool>)control.GetType().GetField("advance",
                 BindingFlags.NonPublic | BindingFlags.Instance).GetValue(control);
-            Click();
+            Advance();
             Assert.IsTrue(Open((npc, "New")));
-            old();
+            old(true);
             Assert.AreEqual(1, finishes);
             Assert.IsTrue(next.activeSelf);
-            Click();
+            Advance();
             Assert.AreEqual(2, finishes);
+        }
+
+        [TestCase("missing")]
+        [TestCase("disabled")]
+        [TestCase("misbound")]
+        public void InvalidRevealRejectsOnceAndRecovers(string fault)
+        {
+            var field = presenter.GetType().GetField("reveal", Private);
+            var effect = (Behaviour)Reveal;
+            Assert.AreSame(effect, field.GetValue(presenter));
+            if (fault == "missing") field.SetValue(presenter, null);
+            if (fault == "disabled") effect.enabled = false;
+            if (fault == "misbound")
+            {
+                var label = next.GetComponentInChildren<Text>(true);
+                field.SetValue(presenter, label.gameObject.AddComponent(effect.GetType()));
+            }
+
+            LogAssert.Expect(LogType.Error, "Chapter dialogue: assign an enabled ChapterCharacterReveal " +
+                "on the line Text's GameObject to the presenter's Reveal field.");
+            Assert.IsFalse(Open((npc, "AB")));
+            LogAssert.NoUnexpectedReceived();
+            Assert.IsFalse((bool)presenter.GetType().GetProperty("IsOpen").GetValue(presenter));
+            Assert.IsFalse(next.activeSelf);
+            Assert.IsFalse(text.transform.parent.gameObject.activeSelf);
+            Assert.Zero(finishes);
+            foreach (var owner in new[] { movement, interaction })
+                Assert.That(owner.GetType().GetField("inputBlockers", Private).GetValue(owner), Is.Empty);
+
+            effect.enabled = true;
+            field.SetValue(presenter, effect);
+            Assert.IsTrue(Open((npc, "AB")));
+            Assert.IsFalse(Complete);
+            Assert.Zero(finishes);
+            Advance();
+            Assert.AreEqual(1, finishes);
         }
 
         [TestCase("empty", "no lines")]
@@ -339,7 +579,7 @@ namespace Repaired.Tests
             interaction = playerInput;
             next.GetComponent<Image>().raycastTarget = true;
             Assert.IsTrue(Open((npc, "Retry")));
-            Click();
+            Advance();
             Assert.AreEqual(1, finishes);
         }
 
@@ -348,7 +588,8 @@ namespace Repaired.Tests
         public void LostAnchorCancelsEvenBeforeFinalClickAndDiscardsPress(bool destroy)
         {
             Assert.IsTrue(Open((player, "First"), (npc, "Last")));
-            Click();
+            Advance();
+            Elapse(1);
             ExecuteEvents.Execute(next, click, ExecuteEvents.pointerDownHandler);
             if (destroy) UnityEngine.Object.DestroyImmediate(npc.gameObject);
             else npc.gameObject.SetActive(false);
@@ -359,7 +600,7 @@ namespace Repaired.Tests
             ExecuteEvents.Execute(next, click, ExecuteEvents.pointerClickHandler);
             Assert.Zero(finishes);
             Assert.AreEqual("First", text.text);
-            Click();
+            Advance();
             Assert.AreEqual(1, finishes);
         }
     }

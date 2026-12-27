@@ -8,7 +8,9 @@ using UnityEngine.UI;
 // Selectable supplies pointer feedback without Button's keyboard submit path.
 public sealed class ChapterContinue : Selectable, IPointerClickHandler
 {
-    private Action advance;
+    private Action<bool> advance;
+    private ChapterCharacterReveal reveal;
+    private bool completeAtPress;
     private PointerEventData press;
     private int openedFrame;
 
@@ -19,9 +21,10 @@ public sealed class ChapterContinue : Selectable, IPointerClickHandler
         openedFrame = Application.isPlaying ? Time.frameCount : -1;
     }
 
-    internal void Bind(Action action)
+    internal void Bind(ChapterCharacterReveal line, Action<bool> action)
     {
         press = null;
+        reveal = line;
         advance = action;
     }
 
@@ -30,14 +33,17 @@ public sealed class ChapterContinue : Selectable, IPointerClickHandler
         base.OnPointerDown(data);
         if (Time.frameCount != openedFrame && IsInteractable() && data.button == PointerEventData.InputButton.Left &&
             data is ExtendedPointerEventData { device: Mouse })
+        {
             press = data;
+            completeAtPress = reveal && reveal.Complete;
+        }
     }
 
     public void OnPointerClick(PointerEventData data)
     {
         if (press == null || data != press || data.button != PointerEventData.InputButton.Left) return;
         press = null;
-        if (IsActive() && IsInteractable()) advance?.Invoke();
+        if (IsActive() && IsInteractable()) advance?.Invoke(completeAtPress);
     }
 
     protected override void OnDisable()
