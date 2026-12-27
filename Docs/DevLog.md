@@ -688,3 +688,68 @@ While the mechanics worked as intended, I identified several weaknesses in the o
 - **Agent verification and limitations** - Pre-PR and post-merge integrity verification both passed. All 15 approved paths, normalized Git blobs and modes matched. Implementation commit `a1577685a351000932b6dbd6a15ab9cb87dd93b8` and merge commit `1940abae53aad64143a27d5ae7b71c19d43a610c` have identical trees, so gameplay tests were not repeated solely for the merge. Local main, origin/main and live GitHub main matched. Existing branches, worktrees and `.vsconfig` were preserved. Unity remained in Edit Mode on clean Prototype with zero errors and one known Visual Studio UDP port 56890 messaging warning. No gameplay impact was demonstrated. The latest targeted physical checks and automated Prototype regression passed. The full manual Prototype regression was not repeated after F01-R. Windows build verification and final chapter integration remain deferred.
 - **How I verified it** — I reviewed PR #9 on GitHub and personally merged it. I checked the merge confirmation and reviewed the post-merge synchronization report.
 - **Time spent** — Approximately 30 minutes.
+
+## 2026-12-25 - Session 48 - R02b revalidation and character reveal approval
+
+- **Goal** - Revalidate R02b against merged R02a and revise the pacing before implementation.
+- **Model** - ChatGPT/Codex.
+- **Key prompts** - Assess the approved plan, replace word reveal with character timing, preserve input protection and keep speaker pitch consistent when the speaking order changes.
+- **What the AI produced** - A revised Spec 14 and Plan 04 proposal, integration scope and automated and student verification plan.
+- **Accepted** - The student approved the revised specification, implementation proposal, D1–D10 and the 15 permanent paths for R02b only.
+- **Changed (and why)** - The new approval supersedes the earlier whole-word pacing. A visible first character, 24 characters/s by default, punctuation pauses and a separate reveal click let the player control reading speed. Pitch belongs to each speaker anchor so it stays consistent between exchanges.
+- **Rejected (and why)** - Speaking order cannot identify a recurring character. A global voice database and a UI migration would expand this task unnecessarily.
+- **Agent verification and limitations** - Reviewed the merged presenter, mouse safeguards, prefab, tests and project documents. Planning established a test approach. Gameplay evidence follows in Session 49.
+- **How I verified it** - I reviewed the R02b implementation plan, requested letter-by-letter reveal instead of word-by-word reveal, reviewed the revised design and approved the implementation scope, timing, audio behavior and acceptance criteria.
+- **Time spent** - 30 minutes.
+
+## 2026-12-25 - Session 49 - R02b implementation and automated verification
+
+- **Goal** - Implement character reveal and temporary speech sounds on `codex/r02b-character-reveal-and-sound` from `fb73fe6568eda621ad7ea23db9bec79d96c34580`.
+- **Model** - ChatGPT/Codex.
+- **Key prompts** - Validate uGUI geometry before implementation, preserve R02a protections, test all 11 applicable criteria and stop before guided student checks.
+- **What the AI produced** - Codex measured generated glyphs, implemented full-layout visibility, unscaled timing, a pointer-down completion snapshot and optional anchor pitch, configured the prefab through Unity and extended the existing tests. Codex synthesized one original 60 ms mono PCM oscillator pulse with a smooth envelope and two harmonics, without recordings or third-party samples. HA04 replaces or refines it. Updated Spec 14 and Plan 04.
+- **Accepted** - The student reviewed the implementation and approved targeted manual verification. See Session 50 for the results.
+- **Changed (and why)** - Spaces and combined text can produce different vertex counts. The reveal uses generated counts per text element and masks later vertices without changing the full string. A press that began during reveal cannot finish a conversation on release.
+- **Rejected (and why)** - No changes to Prototype, shared movement, scene content or R02c. The original full-line tests still exercise advancement after timed completion.
+- **Agent verification and limitations** - Unity 6000.3.28f1 compiled successfully. The connected Editor passed 81/81 targeted Edit Mode cases. The isolated project repeated 81/81 targeted and passed 114/114 full, including the other 33 cases. No failures, skips or inconclusive results in those runs. Counts overlap. Separate automated Play Mode probes used disposable helpers and simulated input. The regression passed 170/170 assertions (90 chapter and 80 Prototype through Replay). The input fault probe passed 87/87. The reveal and audio probe passed 69/69 after correcting the test stimulus. At time scale zero, 25 characters took 1.0914 s at 22, 1.0001 s at 24 and 0.9603 s at 25 characters/s. The two-line mesh kept all 188 vertex positions at both edges. AudioSource playback and cancellation were observed programmatically. The first two attempts incorrectly expected a pulse after a letter and a space. Using two letters corrected the probe without a runtime change. The three passing probes reported 4, 6 and 0 errors respectively, all expected input diagnostics, and zero warnings. The original Editor reported eight expected invalid-opening diagnostics and one Visual Studio UDP 56890 messaging warning. No unexpected gameplay errors observed. Session 50 covers student listening, physical controls and visual assessment. The full manual Prototype route was not repeated. Windows build and chapter integration remain deferred. An initial prefab tooling attempt encountered a missing component before saving. Explicit Unity null checks resolved it. A transient Editor connection failure required a targeted test retry. Automated Play Mode helpers stayed outside the original project. External evidence is grouped under `R02b-Dec25`.
+- **How I verified it** - I reviewed the implementation report, automated verification results, acceptance criteria coverage, scope compliance and reported limitations. I approved proceeding to targeted manual verification.
+- **Time spent** - 30 minutes.
+
+## 2026-12-25 - Session 50 - R02b student verification, investigation and cleanup
+
+- **Goal** - Verify the dialogue with physical input, investigate concerns and restore the original Editor project.
+- **Model** - ChatGPT/Codex.
+- **Key prompts** - Guide eight manual checks, audition temporary voices, investigate walking beyond the screen, correct only the fixture boundaries, clean up and prepare independent review evidence.
+- **What the AI produced** - Codex guided the checks in an unsaved Play Mode fixture, synthesized temporary audio alternatives, measured playback and cancellation, compared fixture and Prototype physics, added approved temporary walls and removed the fixture. Codex finalized the student-supplied records and prepared an external review package.
+- **Accepted** - Retain the 24 characters/s default and 22–25 range, punctuation timing and original 60 ms pulse at volume 0.10. Visitor and Celestia reference pitches remain 1.00 and 1.05.
+- **Changed (and why)** - The fixture had ground and three interaction triggers but no solid side walls. Temporary walls kept Celestia on screen for the remaining checks. No permanent gameplay correction was required.
+- **Rejected (and why)** - The pitch and sound experiments did not justify replacing the placeholder. HA04 should give each character a more distinctive, pleasant and expressive sound with greater audible presence and less reliance on pitch alone.
+- **Agent verification and limitations** - Separate overlapping checks covered audition playback (18/18), cancellation (18/18), original audio restoration (25/25 assertions) and physics (10/10 assertions). Both temporary boundaries stopped movement. Plan 04 records unsuccessful probes, four historical audio investigation errors, resolution differences and cleanup. Final counters were Opens 15 / Finishes 13. Post-cleanup compilation passed. The final Console showed zero errors and one recurring Visual Studio UDP 56890 warning. The full manual Prototype walkthrough and Windows build were not repeated. Independent review and Git handoff remain pending.
+- **How I verified it** - I personally completed all eight targeted manual verification checks. I tested reveal speeds, punctuation timing, instant reveal, mouse input safeguards, speech playback, speaker positioning, missing audio, interruption recovery, movement and world interactions. I preferred the default 24 characters per second. I accepted the original speech audio as a temporary placeholder and deferred production-quality improvements to HA04. I identified the missing physical boundaries in the temporary fixture, reviewed the investigation, approved the temporary boundary correction and personally verified both corrected boundaries. I confirmed all eight manual checks passed and reviewed the final cleanup report.
+- **Time spent** - 60 minutes. Total student time for Sessions 48–50 was 120 minutes.
+
+## 2026-12-25 - Session 51 - R02b independent review (finalized 2026-12-27)
+
+- **Goal** - Independently review the exact R02b candidate before student commit.
+- **Model** - ChatGPT/Codex.
+- **Key prompts** - Check the review package, all eleven applicable criteria, Unity regressions, student evidence and cleanup without changing the checkout.
+- **What the AI produced** - The independent reviewer recorded a FAIL verdict, a comparison record, test logs and focused probes. Ten criteria passed. F01 failed R02-07 because the opening error omitted the required reveal effect. No approval manifest was issued.
+- **Accepted** - The student subsequently authorized only the F01 diagnostic correction and associated regression tests and records.
+- **Changed (and why)** - The reviewer kept the candidate intact. F02 identified a one-character transcription error in the reported inventory checksum. The release record and ZIP agreed.
+- **Rejected (and why)** - The reviewer discarded long-path import results and two stale helper runs, then used a shorter isolated path and fresh helper writes.
+- **Agent verification and limitations** - Clean isolated runs passed 81/81 targeted and 114/114 full Edit Mode tests. Separate Play Mode traces passed 170/170 chapter and Prototype, 87/87 input-fault and 69/69 reveal/audio assertions. The glyph probe passed. Missing, disabled and misassigned reveal cases each rejected safely and recovered but failed the diagnostic assertion. At report finalization the checkout hook exited 7 because no Editor Pipeline was available. The isolated Unity runs succeeded independently of that connection. No original Editor recompile or live Console inspection was established by the review.
+- **How I verified it** - I reviewed the independent review findings, understood why R02-07 failed despite safe dialogue rejection and recovery, and approved the narrowly scoped diagnostic correction and additional regression tests. I reviewed the reported checksum discrepancy and Editor connection limitation.
+- **Time spent** - 30 minutes.
+
+## 2026-12-27 - Session 52 - R02b F01 reveal diagnostic correction
+
+- **Goal** - Identify the required ChapterCharacterReveal configuration when dialogue cannot open.
+- **Model** - ChatGPT/Codex.
+- **Key prompts** - Reproduce the three review failures, correct only the diagnostic, test rejection and recovery, confirm the original inventory checksum and preserve the reviewed scope.
+- **What the AI produced** - Codex reused the existing reveal validity check to select an opening error naming the component, its enabled state and its placement on the line Text object. Three permanent tests check one exact error, closed UI, both empty lock sets, no completion and a successful fresh conversation after restoration.
+- **Accepted** - The student approved the four-path correction. Independent re-review, student commit and push, PR and merge remain pending.
+- **Changed (and why)** - The previous checklist mentioned other references even when the only fault was the reveal assignment. The separate active-conversation check still interrupts silently. The original ZIP, inventory and release record were verified without editing any historical evidence.
+- **Rejected (and why)** - No gameplay behavior changed. The eight previously confirmed student checks were not repeated. No R02c work or Windows build was undertaken.
+- **Agent verification and limitations** - Before correction the reviewer probe reproduced all three failures. After correction all three passed, as did the glyph probe and three new regression cases. Isolated Unity compilation, 84/84 targeted and 117/117 full Edit Mode tests passed. Separate Play Mode traces passed 170/170 chapter and Prototype, 87/87 input-fault and 69/69 reveal/audio assertions. Plan 04 records the diagnostics. The original Editor Pipeline was unavailable during this correction. These are isolated results only.
+- **How I verified it** - I reviewed the F01 correction report, the before-and-after reproduction results, the three new permanent regression cases, the automated verification results and repository integrity checks. I confirmed that the correction remained within the authorized scope and approved proceeding to independent re-review without repeating the eight manual checks.
+- **Time spent** - 30 minutes. Total student time for Sessions 48–52 was 180 minutes.

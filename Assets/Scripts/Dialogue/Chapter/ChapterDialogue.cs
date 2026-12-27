@@ -11,6 +11,9 @@ public sealed class ChapterDialogue : MonoBehaviour
     [SerializeField] private RectTransform pointer;
     [SerializeField] private Text lineText;
     [SerializeField] private ChapterContinue next;
+    [SerializeField] private ChapterCharacterReveal reveal;
+    [SerializeField] private AudioSource speech;
+    private double lastTick;
 
     private HorizontalMovement movement;
     private PlayerInteraction interaction;
@@ -25,7 +28,10 @@ public sealed class ChapterDialogue : MonoBehaviour
         PlayerInteraction player, Camera camera, Action onFinish = null)
     {
         if (IsOpen) return false;
-        if (!Ready()) return Invalid("check the presenter, bubble, pointer, text and Continue references");
+        if (!Ready())
+            return Invalid(lineText && !RevealReady()
+                ? "assign an enabled ChapterCharacterReveal on the line Text's GameObject to the presenter's Reveal field"
+                : "check the presenter, bubble, pointer, text and Continue references");
         if (InputFault() is string fault) return Invalid(fault);
         if (!walker || !walker.isActiveAndEnabled) return Invalid("missing or disabled movement");
         if (!player || !player.isActiveAndEnabled) return Invalid("missing or disabled interaction");
@@ -132,23 +138,37 @@ public sealed class ChapterDialogue : MonoBehaviour
         return (seen & 1) == 0 ? $"UI {label} requires {paths[0]}" : null;
     }
 
+    private bool RevealReady() => reveal && reveal.enabled && reveal.gameObject == lineText.gameObject;
+
     // The bubble and Continue start hidden. Validate their components before taking either lock.
     private bool Ready() => isActiveAndEnabled &&
         GetComponent<Canvas>() is { isActiveAndEnabled: true } &&
         GetComponent<GraphicRaycaster>() is { isActiveAndEnabled: true } &&
         bubble && pointer && pointer.gameObject.activeSelf &&
         lineText && lineText.enabled && lineText.font && lineText.gameObject.activeSelf &&
+        RevealReady() &&
         next && next.enabled && next.IsInteractable() && next.targetGraphic &&
         next.targetGraphic.enabled && next.targetGraphic.raycastTarget;
 
     private void ShowLine()
     {
-        lineText.text = lines[index].Text;
+        StopSpeech();
+        var line = lines[index];
+        if (speech)
+            speech.pitch = line.Speaker.TryGetComponent<ChapterSpeakerVoice>(out var voice) ? voice.Pitch : 1f;
+        reveal.Begin(line.Text);
+        lastTick = Time.unscaledTimeAsDouble;
         var opening = lines;
         int turn = index;
-        next.Bind(() =>
+        next.Bind(reveal, completeAtPress =>
         {
             if (lines != opening || index != turn || !CheckActive()) return;
+            if (!completeAtPress || !reveal.Complete)
+            {
+                StopSpeech();
+                reveal.ClearReveal();
+                return;
+            }
             if (++index < lines.Length)
             {
                 ShowLine();
@@ -175,7 +195,17 @@ public sealed class ChapterDialogue : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (IsOpen && CheckActive()) PlaceBubble();
+        if (!IsOpen || !CheckActive()) return;
+        double now = Time.unscaledTimeAsDouble;
+        if (reveal.Tick(now - lastTick) && speech && speech.isActiveAndEnabled && speech.clip)
+            speech.Play();
+        lastTick = now;
+        PlaceBubble();
+    }
+
+    private void StopSpeech()
+    {
+        if (speech && speech.isActiveAndEnabled) speech.Stop();
     }
 
     private void PlaceBubble()
@@ -201,9 +231,11 @@ public sealed class ChapterDialogue : MonoBehaviour
         if (!IsOpen) return;
         lines = null;
         finish = null;
+        StopSpeech();
+        if (reveal) reveal.ClearReveal();
         if (next)
         {
-            next.Bind(null);
+            next.Bind(null, null);
             next.gameObject.SetActive(false);
         }
         if (bubble) bubble.gameObject.SetActive(false);

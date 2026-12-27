@@ -2,7 +2,7 @@
 
 - **Specification** — [Spec 14 · Dialogue and Puzzle Handoff](../Specs/14-DialogueAndPuzzleHandoff.md)
 - **Backlog item and milestone** — [Must · linear speech bubbles, contextual revisits and direct handoffs](../Backlog.md), [R02 · redesigned chapter integration](02-RepairedRedesignMigration.md#redesign-roadmap). Depends on [R01](03-RunStateAndObjectives.md).
-- **Student approval** — The student approved the five documentation paths on 2026-12-21 and all 15 Spec 14 criteria and the sequential R02a → R02b → R02c plan on 2026-12-22. That approval covered documentation only. On 2026-12-23 the student separately authorized R02a. R02b and R02c remain planned.
+- **Student approval** — The student approved the five documentation paths on 2026-12-21 and all 15 Spec 14 criteria and the sequential R02a → R02b → R02c plan on 2026-12-22. That approval covered documentation only. On 2026-12-23 the student separately authorized R02a. On 2026-12-25 the student approved the R02b design revision and implementation. R02c remains planned.
 - **Open decisions** — The player controls are settled. Exact story text, individual puzzle entry points beyond the R01 contract, scene placement and production audio remain with their later tasks.
 - **Historical planning baseline · 2026-12-21** — Local `main` and `origin/main` were both at `f4a6078b7a894cf8594090d6d841c72d71d7bd3c`. R00, R01a and R01b are merged. Preserve the pre-existing untracked `.vsconfig`. Recheck status, base and task authorization before each branch.
 - **Revalidation · 2026-12-22** — Local `main` and `origin/main` matched at `7bf3c0c56ad9c5155b3f3a23311d0ba7475c092c`. PR #7 changed the Stop hook, its tests and documentation, and the Dev Log. The shared input, Prototype and R01 code and tests were unchanged.
@@ -27,7 +27,7 @@ Use Unity Editor operations or Editor tooling for the prefab and temporary objec
 - **Scope** — Add the small presenter and line data under `Assets/Scripts/Dialogue/Chapter/`, a reusable `Assets/Prefabs/Dialogue/ChapterDialogue.prefab` and `Assets/Tests/EditMode/ChapterDialogueTests.cs` with corresponding Unity metadata. Use a test caller for the NPC. Author the bubble and button through the Editor. Use complete lines in this first isolated slice. R02b adds reveal and sound. R02c adds run-aware handoff.
 - **Dependencies** — Merged R01, approved specification and plan, explicit R02a implementation authorization.
 - **Proposed branch** — `codex/r02a-speaker-bubbles`
-- **Completion status** — **Complete and merged on 2026-12-25** via [PR #9](https://github.com/naghmashoofi/Repaired/pull/9). The first two independent reviews failed. Approved corrections resolved F01, F02 and F01-R. The third independent review passed all eight applicable criteria (R02-01 through R02-07 and R02-15). R02b and R02c remain planned and each requires separate implementation authorization.
+- **Completion status** — **Complete and merged on 2026-12-25** via [PR #9](https://github.com/naghmashoofi/Repaired/pull/9). The first two independent reviews failed. Approved corrections resolved F01, F02 and F01-R. The third independent review passed all eight applicable criteria (R02-01 through R02-07 and R02-15). At R02a closeout both later tasks still required separate authorization.
 
 ### Final review and merge evidence · 2026-12-25
 
@@ -130,20 +130,83 @@ Follow the R02a rows above with physical controls. For the edge checks move the 
 - **Dialogue fixture** — The student confirmed the conversation controls, readable text, bubble and Continue placement, and working door and object interactions after closing. All five visual checks passed at both edges. The student was satisfied with the placeholder appearance.
 - **Prototype** — The student reported 48/48 manual checks passed, including physical keyboard and mouse input, manual measurement entry, travel, completion, Replay, startup input safeguards and final Console inspection. The student encountered no unexpected problems. These checks are separate from the 45 Edit Mode tests and 112 automated Play Mode assertions.
 
-## R02b — Reveal words and play temporary speech sounds
+## R02b — Reveal characters and play temporary speech sounds
 
-- **Goal** — Let the player read at the chosen pace or reveal the current bubble instantly without losing the next one.
-- **Scope** — Extend the R02a presenter, prefab and retained tests. Add one short original synthetic clip clearly named as a placeholder under `Assets/Audio/Placeholders/` with its metadata. Use one local audio source, slight speaker pitch offsets and private serialized pacing and volume controls. Record the placeholder's origin and replacement in HA04. No song, mixer system, final voices or puzzle work.
-- **Dependencies** — R02a merged and confirmed on updated main, explicit R02b authorization.
-- **Proposed branch** — `codex/r02b-word-reveal-and-sound`
-- **Completion status** — Planned
+- **Goal** — Read a gently paced character-by-character exchange or finish revealing the current bubble without losing the next line.
+- **Scope** — Extend ChapterDialogue, ChapterContinue, the dialogue prefab and ChapterDialogueTests. Add ChapterCharacterReveal for full-layout text visibility, ChapterSpeakerVoice on speaker anchors and one original placeholder under `Assets/Audio/Placeholders/` with Unity metadata. Preserve ChapterLine callers and the R02a input contract. No song, mixer system, final voices, narrative or puzzle work.
+- **Dependencies** — R02a merged through PR #9 with documentation PR #10. Student approved the revised design, D1–D10 and this implementation only on 2026-12-25. Base `fb73fe6568eda621ad7ea23db9bec79d96c34580`.
+- **Task branch** — `codex/r02b-character-reveal-and-sound`
+- **Completion status** — Implementation and the approved F01 diagnostic correction are complete within the 15-file scope. The first independent review failed R02-07 (10/11 passed). After F01, 11/11 applicable criteria passed automated verification (R02-01 through R02-10 and R02-15). The prior 8/8 student results remain valid because the correction changed only the diagnostic. Cleanup is complete. **Independent re-review, commit, push, PR and merge remain pending.**
 
 | Acceptance criterion | Verification method | Status and evidence |
 | --- | --- | --- |
-| R02-08 · timing | Edit Mode. Step elapsed time deterministically, including an uneven frame. Check word order, punctuation, contractions, spacing, one-word lines and the finished wait. Play Mode. Start near four words per second, check a twelve-word line takes about three seconds, then wait and confirm no auto-advance. Inspect stable wrapping at 1280×720. | Not run |
-| R02-09, R02-04 · two clicks | Edit Mode and Play Mode. Click early, midway and at the last word on first, middle and final bubbles. Capture reveal state at pointer-down. Press during reveal and release after the last timed word. The reveal click leaves the same complete line and zero finishes. A new click advances once. Repeat with natural completion, a held mouse from before opening and duplicate same-click callbacks. | Not run |
-| R02-10 · sound | Count timed cues and inspect the placeholder label, speaker offsets and absence of queued cues after instant reveal. Listen in Play Mode with both speakers. Confirm quiet distinct pitches, no overlapping burst or looping during waits, and silence on interruption and close. Disconnect the clip temporarily and verify text and controls still work. Verify transfer silence in R02c. | Not run |
-| R02-01–07, R02-15 · regressions | Repeat R02a with timed reveal, including disable mid-reveal, independent owners and held inputs. Check no previous words or sounds leak into re-entry. Run the shared checks. | Not run |
+| R02-08 · timing | Step elapsed time across uneven frames. Check the immediate first character, 22–25 characters/s, fallback to 24, fractional carry and indefinite wait. Verify 25 unpunctuated characters take 1 s at default speed. | Passed. See evidence below. |
+| R02-08 · punctuation | Check 100, 180 and 300 ms additional delays, both ellipses, adjacent punctuation, contractions, terminal punctuation and instant reveal during pauses. | Passed. See evidence below. |
+| R02-08, R02-03 · layout | Compare visible glyphs and vertex positions through reveal at 1280×720. Check spaces, explicit breaks, centered wrapping and both edges. | Passed. See evidence below. |
+| R02-09, R02-04 · clicks | Capture completion at pointer-down. Release after the last timed character, including on the final bubble. Require a fresh click to advance or finish. Check early, middle and late clicks, both opening orders, held presses, duplicates and stale callbacks. | Passed. See evidence below. |
+| R02-10 · speech | Count deterministic cues on letters 2, 5, 7, 10 and so on. Check playback, catch-up, silence, interruption, missing audio and persistent pitch across reversed speaker order. Verify transfer silence in R02c. | Passed for R02b. Student accepted the placeholder. |
+| R02-01–07, R02-15 · regressions | Repeat targeting, placement, movement, input faults, independent lock ownership, cleanup and re-entry. Run the shared Prototype checks through Replay. | Passed. See evidence below. |
+
+**Placeholder provenance.** Codex synthesized `ChapterSpeechPulse_Placeholder.wav` locally from a short descending oscillator with two quiet harmonics and a smooth envelope. No recording or third-party sample was used. Mono PCM, 48 kHz, 16 bit, 60 ms. The prefab uses a single non-looping 2D AudioSource at volume 0.10, with Play On Awake off. Replace or refine this temporary speech effect in HA04.
+
+### Automated evidence · 2026-12-25
+
+Unity 6000.3.28f1 compiled successfully. The connected Editor passed 81/81 targeted Edit Mode cases. The isolated project repeated 81/81 targeted and passed 114/114 full, including the other 33 cases. No failures, skips or inconclusive results in those runs. Counts overlap.
+
+Separate automated Play Mode probes used disposable helpers and simulated input. The regression passed 170/170 assertions (90 chapter and 80 Prototype through Replay). The input fault probe passed 87/87. The reveal and audio probe passed 69/69 after correcting the test stimulus. At time scale zero, 25 characters took 1.0914 s at 22, 1.0001 s at 24 and 0.9603 s at 25 characters/s. The two-line mesh kept all 188 vertex positions at both edges. AudioSource playback and cancellation were observed programmatically. The first two attempts incorrectly expected a pulse after a letter and a space. Using two letters corrected the probe without a runtime change.
+
+The three passing probes reported 4, 6 and 0 errors respectively, all expected input diagnostics, and zero warnings. The original Editor reported eight expected invalid-opening diagnostics and one Visual Studio UDP 56890 messaging warning. No unexpected gameplay errors observed. Later student results and final cleanup are recorded below.
+
+### Student verification · 8/8 passed · 2026-12-25
+
+The student used the actual prefab in an unsaved fixture with physical keyboard and mouse input. Each row records a student-confirmed pass.
+
+| Check | Result |
+| --- | --- |
+| 1. Reveal speed | Compared 22, 24 and 25 characters/s and preferred 24. Complete lines waited for Continue. |
+| 2. Punctuation and formatting | Accepted the pauses, both ellipsis forms, contractions, spacing and explicit line breaks. |
+| 3. Instant reveal | A reveal click stopped speech and displayed only the current line. A fresh click was required to finish. |
+| 4. Mouse timing | Held, simultaneous and late-release inputs could not skip a line. Keyboard submission and unrelated clicks were ignored. |
+| 5. Speech | Confirmed playback, waiting silence, cancellation, resumption, both speaking orders and closure after restoring the original configuration. Accepted the sound for placeholder use. |
+| 6. Layout | Stable glyphs, wrapping, bubble dimensions, pointers and Continue at the center and both edges. An extra opening with Celestia first accounted for 6 opens / 5 finishes after restoring Visitor first. |
+| 7. Missing audio and recovery | Missing or removed audio allowed silent progression. Interruption released controls without finishing. A fresh conversation restarted normally. |
+| 8. Movement and interaction | After the fixture correction, held movement resumed, held E stayed suppressed, fresh E worked, both boundaries stopped movement and the object, door and final conversation worked. |
+
+The Game view read 885 × 896 at the inspection following Check 6 and 1280 × 720 before cleanup. The manual checks did not establish a fixed resolution throughout. The automated mesh measurements used 1280 × 720.
+
+### Investigations and cleanup · 2026-12-25
+
+- **Audio auditions** — The student preferred 0.95/1.15 of three pitch pairs but found pitch alone insufficient. Temporary audio previews used the original and two synthesized alternatives at 0.20, 0.25 and 0.30. Playback passed 18/18 checks and immediate cancellation passed 18/18 separately. After restoring the original clip and settings, 25/25 additional assertions passed in both speaker orders. These checks overlap. HA04 should improve audible presence and use more distinctive, pleasant and expressive voice textures.
+- **Probe limitations** — Preview buttons failed hit testing, so the student used keyboard shortcuts. Temporary probe compilation and timing issues, a paused background audio clock, sample-zero readings and overlapping callbacks required retries. A single probe with temporary focus-independent input measured nonzero sample positions across all 18 combinations. The four historical Console errors comprised three opening rejections without a usable common mouse while unfocused and one null reference argument when Unity had destroyed its transient input settings object. Restoring the original settings values, removing the virtual mouse and restarting the fixture resolved the issue. The restored fixture had zero errors and warnings.
+- **Physical boundaries** — The student reported walking off screen during Check 8. The fixture had no side walls, with ground extending to ±20 beyond the camera edges at ±7.11. Its dynamic body used Discrete collision detection and gravity scale 1. Prototype used Continuous and gravity scale 3. Both froze rotation and used the Default layer. An isolated investigation passed 10/10 assertions, reproducing the missing boundaries before and after dialogue and confirming actual Prototype wall contact at x ≈ ±8.035. No Prototype collision regression was found.
+- **Temporary correction** — The student authorized two static, solid 0.30 × 8 boxes at x = ±6.95 in Play Mode only. Each stopped the player at x ≈ ±6.425 in a 40-step physics check. The student resumed at Opens 13 / Finishes 11 and verified both walls. Final counters were **Opens 15 / Finishes 13**.
+- **Cleanup** — Discarded the fixture without saving. Removed the helper, metadata, runtime walls, audition clips and controls. Verified original input settings, native devices and a clean Prototype scene. All 15 task fingerprints matched before documentation finalization. Post-cleanup compilation **passed**. The final Editor Console showed **0 errors and 1 previously documented Visual Studio UDP 56890 warning**. The full manual Prototype walkthrough and Windows build were not repeated. Final chapter integration remains deferred.
+
+### Independent review and F01 correction · 2026-12-27
+
+**First review — FAIL.** The reviewer passed 10/11 criteria. F01 failed the diagnostic part of R02-07. A missing reference, a disabled effect or an effect assigned from the Continue label rejected safely, but the generic checklist did not identify the reveal fault. No independent approval was issued. The reviewer used a short disposable project path and fresh probe writes after an import problem and stale helper results. The original checkout hook exited 7 during review finalization because no Editor Pipeline was connected. That failure was separate from the successful isolated compilation and test runs.
+
+**Authorized correction.** Only ChapterDialogue, ChapterDialogueTests, this plan and the Dev Log changed. On rejection the presenter now identifies the required enabled ChapterCharacterReveal on the line Text GameObject and the Reveal field that must reference it. The same predicate still guards active dialogue without logging on interruption. Locks, callbacks, timing, audio and input handling are unchanged.
+
+These checks overlap. Each result below belongs to its own run or subset. Each Play Mode total counts assertions within one UnityTest wrapper.
+
+| Verification | Result | Evidence from isolated Unity 6000.3.28f1 |
+| --- | --- | --- |
+| Original reviewer probe before correction | 1/4 passed | EveryGlyph passed. All three expected diagnostic failures were reproduced. Each attempt produced one error and left no locks. Restoring the effect allowed a fresh conversation. |
+| Corrected reviewer diagnostic cases | 3/3 passed | Each missing, disabled or misassigned reveal reference now triggers an actionable diagnostic. |
+| New permanent regression cases | 3/3 passed | Each requires exactly one expected error, closed UI, no residual movement or interaction locks, no callback and a successful fresh open and finish. |
+| Independent glyph control | 1/1 passed | EveryGlyph still passed after correction. |
+| Combined focused verification | 7/7 passed | Includes those three subsets. The six rejected openings produced six expected errors. |
+| Targeted Edit Mode | 84/84 passed | Eleven expected invalid-opening errors. |
+| Complete Edit Mode | 117/117 passed | Includes the targeted suite. Same eleven errors plus one expected legacy inventory rejection. |
+| Chapter and Prototype regression | 170/170 passed | 90 chapter and 80 Prototype assertions through Replay. Four expected input errors, zero warnings. |
+| Extended input-fault regression | 87/87 passed | Six expected input errors, zero warnings. |
+| Character reveal and audio regression | 69/69 passed | Zero Console errors or warnings. |
+| Isolated Unity compilation | PASS | No C# errors or warnings. |
+
+**Verification limits.** No skipped or inconclusive cases. The shared reveal check justified rerunning all three Play Mode probes. Fresh helper writes and distinct assertion traces confirmed the intended probes ran. Startup logs contained licensing messages, a package monitor overflow and graphics info queue failures. None prevented the runs. Playback was observed at sample zero on the start frame, without a new listening test. The original Editor Pipeline remained unavailable, so no live checkout Console result is claimed for the correction. The student approved proceeding to independent re-review without repeating the eight manual checks. The full manual Prototype route and Windows build were not repeated.
+
+**F02 · inventory handoff.** The reported SHA-256 for the original inventory.json used E instead of D at one-based hex position 23. The verified value is `E2822AF9075A5C31B8ABF5D7447ED09DEE8EDDC25877AE7C2AC15D56A447B184`. The release record, original file, internal checksums and inventory extracted from the original ZIP agree. All 77 payload checksums and 15 pre-correction paths matched. Historical evidence was preserved. This digest belongs to the original candidate only.
 
 ## R02c — Transfer directly to an eligible puzzle
 
