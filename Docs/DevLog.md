@@ -753,3 +753,29 @@ While the mechanics worked as intended, I identified several weaknesses in the o
 - **Agent verification and limitations** - Before correction the reviewer probe reproduced all three failures. After correction all three passed, as did the glyph probe and three new regression cases. Isolated Unity compilation, 84/84 targeted and 117/117 full Edit Mode tests passed. Separate Play Mode traces passed 170/170 chapter and Prototype, 87/87 input-fault and 69/69 reveal/audio assertions. Plan 04 records the diagnostics. The original Editor Pipeline was unavailable during this correction. These are isolated results only.
 - **How I verified it** - I reviewed the F01 correction report, the before-and-after reproduction results, the three new permanent regression cases, the automated verification results and repository integrity checks. I confirmed that the correction remained within the authorized scope and approved proceeding to independent re-review without repeating the eight manual checks.
 - **Time spent** - 30 minutes. Total student time for Sessions 48–52 was 180 minutes.
+
+## 2026-12-27 - Session 59 - B1 approved puzzle model implementation
+
+- **Goal** - Implement approved gear and circuit models and automated tests.
+- **Model** - ChatGPT/Codex with Agent B.
+- **Key prompts** - Preserve approved layouts and mechanics, deterministic validation, independent ownership and serialized Unity.
+- **What the AI produced** - Spec16 and Plan06, deterministic model contracts and implementation in progress.
+- **Accepted** - Student approved exact exported P2/P3 layouts and B1 R05a/R08a. Required clear later presentation, unlimited retries, preserved arrangements, no answer choices or prior ratio knowledge and P4 before P3.
+- **Changed (and why)** - Approved model scope separated from later scene and artwork integration. Coordinator owns documentation; B owns only new puzzle runtime and tests.
+- **Rejected (and why)** - No scene integration, final artwork or progression changes. No concurrent Unity execution.
+- **Agent verification and limitations** - Initial entry recorded implementation in progress. Recovery subsequently verified B-targeted.xml reporting 11/11 targeted Edit Mode tests passed, with zero failed/skipped/inconclusive. Models and tests were recovered without source changes. Agent usage limit interrupted evidence finalization and independent review; final Console/log cleanup and review record were pending at recovery; Session 63 records subsequent finalization. A1 evidence remains separate and is not proof of B1 correctness. Actual test artifact date is December 29; student time is unknown.
+- **How I verified it** - [Student to complete.]
+- **Time spent** - [Student to complete.]
+
+## 2026-12-29 - Session 63 - B1 verification recovery and independent review
+
+- **Goal** - Finalize evidence for existing puzzle models without redesign.
+- **Model** - ChatGPT/Codex with a fresh review agent.
+- **Key prompts** - Reuse completed tests, verify logs and integrity, preserve independent review.
+- **What the AI produced** - Verified targeted results, independently reviewed the approved models and assertions, reconciled final documentation and recorded the exact B1 change set outside the working tree.
+- **Accepted** - Student accepted the functional review and verified 11/11 targeted evidence, accepted three nonblocking coverage gaps as deferred improvements, and authorized finalization. No model corrections approved or performed.
+- **Changed (and why)** - Plan status and this draft now reflect the accepted functional review and reused evidence: 11/11 passed, 147456 circuit arrangements, historical compilation completed and test exit 0. Review-record fingerprints include final documentation. No source, test, hook, settings or IDE changes made during finalization.
+- **Rejected (and why)** - No duplicate Unity launch or model redesign. A stale agent process/file observation was corrected after refreshing live state.
+- **Agent verification and limitations** - Current agent inspected the approved plan/specification, layout images, actual model code, assertions, existing XML/log and source SHA-256 fingerprints. All five model criteria passed; no confirmed runtime defect or integration-contract violation. Historical 11/11 result remains applicable to unchanged model/test sources; no new Unity launch, compilation or tests. Package-cache UI path failures and Mono/debugger shutdown messages contain no demonstrated B1 cause; exact environmental cause remains undetermined. Clean-Console verification is deferred to integration, not claimed passed. Deferred coverage: exhaustive Valid/Shorted/immutability assertions, malformed separate-array overload inputs, independent connectivity oracle. Existing hook change matches merged main and is excluded; incidental settings/IDE files are preserved and excluded. Student personal fields, verification and approval remain pending; later edits require refreshed review fingerprints before PR handoff.
+- **How I verified it** - [Student to complete.]
+- **Time spent** - [Student to complete.]
