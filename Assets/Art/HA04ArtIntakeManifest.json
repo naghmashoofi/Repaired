@@ -1,0 +1,1696 @@
+{
+  "schemaVersion": 1,
+  "intakeDate": "2026-12-30",
+  "sourceFolder": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets",
+  "originalCount": 24,
+  "selectedCount": 22,
+  "archiveOnlyCount": 2,
+  "assets": [
+    {
+      "role": "BakeryCustomerArea",
+      "sourceName": "Bakery-background-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Bakery-background-v01.png",
+      "sourceSha256": "7b7f40f8f607c411a7e8803b8c474014a25d2026abcbee9adef7c2fa3221054f",
+      "archivePath": "ArtSource/HA04/BakeryCustomerArea/Original/Bakery-background-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1671,
+        "height": 941,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1671,
+          941
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Interiors/BakeryCustomerArea.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "1a89ac52e6025e073c934f58bbdd346ecd8c64cfa5d239af1a570f5c0e11b00e",
+      "derivedStats": {
+        "width": 1280,
+        "height": 720,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      "operation": {
+        "sourceCrop": [
+          0,
+          0.53125,
+          1671,
+          940.46875
+        ],
+        "croppedAreaFraction": 0.0011291179596174539,
+        "method": "proportional cover crop, linear-light premultiplied-alpha Lanczos"
+      },
+      "nativeFootprintUnits": [
+        17.77777777777778,
+        10.0
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "BakeryDisplayCounter",
+      "sourceName": "Bakery-display-counter-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Bakery-display-counter-v01.png",
+      "sourceSha256": "47544496a51af3a60c71446a0aec4f9a3fc4c05e5550b660167dc53344099f10",
+      "archivePath": "ArtSource/HA04/BakeryDisplayCounter/Original/Bakery-display-counter-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1774,
+        "height": 887,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1774,
+          887
+        ]
+      },
+      "status": "archive_only",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "",
+      "ppu": 0,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 0
+    },
+    {
+      "role": "BakeryExterior",
+      "sourceName": "Bakery-exterior-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Bakery-exterior-v01.png",
+      "sourceSha256": "af9ef715ae8a14eec26a331cce60a0c1ec84628fb764ab238b70e485fefe04c5",
+      "archivePath": "ArtSource/HA04/BakeryExterior/Original/Bakery-exterior-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1536,
+        "height": 1024,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          0,
+          9,
+          1500,
+          1013
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Exteriors/BakeryExterior.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "274872cf036188f39169d940a1d5ca52fda33b10c1dcdf586af4624f1a224925",
+      "derivedStats": {
+        "width": 1500,
+        "height": 1004,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          0,
+          0,
+          1500,
+          1004
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          0,
+          9,
+          1500,
+          1013
+        ]
+      },
+      "nativeFootprintUnits": [
+        20.833333333333332,
+        13.944444444444445
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "BakeryBakingArea",
+      "sourceName": "Bakery-kitchen-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Bakery-kitchen-v01.png",
+      "sourceSha256": "ce94c0df73ae5fc4070d39c3cf97f6635be91c2644b36319cfaaeca694c5b296",
+      "archivePath": "ArtSource/HA04/BakeryBakingArea/Original/Bakery-kitchen-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1671,
+        "height": 941,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1671,
+          941
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Interiors/BakeryBakingArea.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "5b6c9e2e18a99ac63eb08b3249c81df83ff376e9065dbdf5a5cd63aff28d8209",
+      "derivedStats": {
+        "width": 1280,
+        "height": 720,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      "operation": {
+        "sourceCrop": [
+          0,
+          0.53125,
+          1671,
+          940.46875
+        ],
+        "croppedAreaFraction": 0.0011291179596174539,
+        "method": "proportional cover crop, linear-light premultiplied-alpha Lanczos"
+      },
+      "nativeFootprintUnits": [
+        17.77777777777778,
+        10.0
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "Bird",
+      "sourceName": "Bird-master-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Bird-master-v01.png",
+      "sourceSha256": "495a11f2e3d75e65b3d71db01a8cdeef9143244fbd413aa8c184416fc42c263c",
+      "archivePath": "ArtSource/HA04/Bird/Original/Bird-master-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1536,
+        "height": 1024,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          33,
+          55,
+          1484,
+          992
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/Items/Bird/Bird-closed.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "6880a074e515fb0a7ed91743612cf8c093296998d986704f2962f15470c46845",
+      "derivedStats": {
+        "width": 1451,
+        "height": 937,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          0,
+          0,
+          1451,
+          937
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          33,
+          55,
+          1484,
+          992
+        ]
+      },
+      "nativeFootprintUnits": [
+        20.15277777777778,
+        13.01388888888889
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "Celestia",
+      "sourceName": "Celestia-idle-v04 (2).png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Celestia-idle-v04 (2).png",
+      "sourceSha256": "b5d6bffde1b3c9cbc1cfb3c84eab466f398a63f2ee67da751bd332507863adda",
+      "archivePath": "ArtSource/HA04/Celestia/Original/Celestia-idle-v04 (2).png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1024,
+        "height": 1536,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          73,
+          28,
+          968,
+          1504
+        ]
+      },
+      "status": "reused_existing",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/Characters/Celestia/Celestia-idle-v04.png",
+      "ppu": 128,
+      "pivotX": 0.5,
+      "pivotY": 0.0625,
+      "maxSize": 256,
+      "derivedSha256": "0614c18ec4887d4de5314ce02aa34c958d1e3625edb2577ea4c3008164d08c33",
+      "derivedStats": {
+        "width": 256,
+        "height": 256,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          95,
+          16,
+          161,
+          240
+        ]
+      },
+      "operation": {
+        "method": "byte-exact approved C image reuse; metadata GUID reused, new copy settings corrected through Editor only",
+        "metadataSourceSha256": "86e81eebbce69d91aa6dfb8cea5affb9d5937688d83ed7ecbea44e3286b53aa5",
+        "originalMetadataDiscrepancy": "Existing C meta had100PPU/center pivot/Tight/fallback physics/default compression; old C remains untouched"
+      },
+      "nativeFootprintUnits": [
+        2.0,
+        2.0
+      ],
+      "placementStatus": "NPC approved baseline",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "Elin",
+      "sourceName": "Elin-idle-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Elin-idle-v01.png",
+      "sourceSha256": "5a3d9f451a71f404c38390fedfa9b5630611d8855cc70b0eee934ac172745a54",
+      "archivePath": "ArtSource/HA04/Elin/Original/Elin-idle-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1199,
+        "height": 1312,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          31,
+          1177,
+          1282
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/Characters/Elin/Elin-idle.png",
+      "ppu": 128,
+      "pivotX": 0.5,
+      "pivotY": 0.0625,
+      "maxSize": 256,
+      "derivedSha256": "a69c603c9031513fee72332e9c941a3672fcc0d05b9461da57d5f82b9fd01d45",
+      "derivedStats": {
+        "width": 256,
+        "height": 256,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          95,
+          16,
+          160,
+          240
+        ]
+      },
+      "operation": {
+        "sourceCrop": [
+          413,
+          74,
+          761,
+          1280
+        ],
+        "cropThreshold": 8,
+        "removedPeripheralAlpha1To7Pixels": 263,
+        "retainFullRGBAInsideCrop": true,
+        "contentSize": [
+          65,
+          224
+        ],
+        "canvasOffset": [
+          95,
+          16
+        ],
+        "method": "approved significant-alpha>=8 NPC crop; linear-light premultiplied-alpha Lanczos; no stretch"
+      },
+      "nativeFootprintUnits": [
+        2.0,
+        2.0
+      ],
+      "placementStatus": "NPC approved baseline",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "ElinFlowerShopInterior",
+      "sourceName": "FlowerShop-background-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\FlowerShop-background-v01.png",
+      "sourceSha256": "e4230a2fcdc4748446522577dbb3d537a6dee586fef1395cea4180a8645e2279",
+      "archivePath": "ArtSource/HA04/ElinFlowerShopInterior/Original/FlowerShop-background-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1670,
+        "height": 942,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1670,
+          942
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Interiors/ElinFlowerShopInterior.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "794bef56727817be4b4a23998495864c9b4f7382aee8b69fddd5b9765f5a00b4",
+      "derivedStats": {
+        "width": 1280,
+        "height": 720,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      "operation": {
+        "sourceCrop": [
+          0,
+          1.3125,
+          1670,
+          940.6875
+        ],
+        "croppedAreaFraction": 0.002786624203821697,
+        "method": "proportional cover crop, linear-light premultiplied-alpha Lanczos"
+      },
+      "nativeFootprintUnits": [
+        17.77777777777778,
+        10.0
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "ElinFlowerShopExterior",
+      "sourceName": "FlowerShop-exterior-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\FlowerShop-exterior-v01.png",
+      "sourceSha256": "b5787a485a9f0eb843a81b29dc6f7ac351b23e10073f3f67116486813da8713e",
+      "archivePath": "ArtSource/HA04/ElinFlowerShopExterior/Original/FlowerShop-exterior-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1536,
+        "height": 1024,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          66,
+          10,
+          1472,
+          1024
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Exteriors/ElinFlowerShopExterior.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "bbd7038bb2098ea338b4f0b45113a601d195aaa72cc480133362c841c00f8db5",
+      "derivedStats": {
+        "width": 1406,
+        "height": 1014,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          0,
+          0,
+          1406,
+          1014
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          66,
+          10,
+          1472,
+          1024
+        ]
+      },
+      "nativeFootprintUnits": [
+        19.52777777777778,
+        14.083333333333334
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "Ivo",
+      "sourceName": "Ivo-idle-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Ivo-idle-v01.png",
+      "sourceSha256": "ec60852ded8483d443b03553fd85b3fe500c2514516f7a7bce724c1d2eb4208f",
+      "archivePath": "ArtSource/HA04/Ivo/Original/Ivo-idle-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1199,
+        "height": 1312,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1185,
+          1312
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/Characters/Ivo/Ivo-idle.png",
+      "ppu": 128,
+      "pivotX": 0.5,
+      "pivotY": 0.0625,
+      "maxSize": 256,
+      "derivedSha256": "dd912599601ad8859d7bb27fa81de27202eb72d9b0f63b793c27286cf3dd7ca9",
+      "derivedStats": {
+        "width": 256,
+        "height": 256,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          92,
+          16,
+          163,
+          240
+        ]
+      },
+      "operation": {
+        "sourceCrop": [
+          378,
+          37,
+          772,
+          1286
+        ],
+        "cropThreshold": 8,
+        "removedPeripheralAlpha1To7Pixels": 46936,
+        "retainFullRGBAInsideCrop": true,
+        "contentSize": [
+          71,
+          224
+        ],
+        "canvasOffset": [
+          92,
+          16
+        ],
+        "method": "approved significant-alpha>=8 NPC crop; linear-light premultiplied-alpha Lanczos; no stretch"
+      },
+      "nativeFootprintUnits": [
+        2.0,
+        2.0
+      ],
+      "placementStatus": "NPC approved baseline",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "Mara",
+      "sourceName": "Mara-idle-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Mara-idle-v01.png",
+      "sourceSha256": "f19e83acb90f99b00907cdd951e9fb09a500679612215a2ca0f8513090c9bb46",
+      "archivePath": "ArtSource/HA04/Mara/Original/Mara-idle-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1254,
+        "height": 1254,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          25,
+          23,
+          1232,
+          1233
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/Characters/Mara/Mara-idle.png",
+      "ppu": 128,
+      "pivotX": 0.5,
+      "pivotY": 0.0625,
+      "maxSize": 256,
+      "derivedSha256": "1f05618fba50616f49e91051f432f0b99d7e30df24f85f37600dc7e0d3ac6162",
+      "derivedStats": {
+        "width": 256,
+        "height": 256,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          89,
+          16,
+          166,
+          240
+        ]
+      },
+      "operation": {
+        "sourceCrop": [
+          423,
+          50,
+          823,
+          1212
+        ],
+        "cropThreshold": 8,
+        "removedPeripheralAlpha1To7Pixels": 1362,
+        "retainFullRGBAInsideCrop": true,
+        "contentSize": [
+          77,
+          224
+        ],
+        "canvasOffset": [
+          89,
+          16
+        ],
+        "method": "approved significant-alpha>=8 NPC crop; linear-light premultiplied-alpha Lanczos; no stretch"
+      },
+      "nativeFootprintUnits": [
+        2.0,
+        2.0
+      ],
+      "placementStatus": "NPC approved baseline",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "IvoWorkshopInterior",
+      "sourceName": "MechanicShop-background-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\MechanicShop-background-v01.png",
+      "sourceSha256": "72961f83a69ace856ad707e38610a8cd69460d66011ae366d0b70c14a74033f7",
+      "archivePath": "ArtSource/HA04/IvoWorkshopInterior/Original/MechanicShop-background-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1672,
+        "height": 941,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1672,
+          941
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Interiors/IvoWorkshopInterior.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "270809c5828e595079ea5dd20cf8dfbd998e3ca31529acb45eb5718f4001df57",
+      "derivedStats": {
+        "width": 1280,
+        "height": 720,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      "operation": {
+        "sourceCrop": [
+          0,
+          0.25,
+          1672,
+          940.75
+        ],
+        "croppedAreaFraction": 0.0005313496280552332,
+        "method": "proportional cover crop, linear-light premultiplied-alpha Lanczos"
+      },
+      "nativeFootprintUnits": [
+        17.77777777777778,
+        10.0
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "MechanicShopCounter",
+      "sourceName": "MechanicShop-counter-v01..png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\MechanicShop-counter-v01..png",
+      "sourceSha256": "165726c07240ac537efeefe7508cfa2f61f42425753b9a9b2c96e0eb7a2d0fb9",
+      "archivePath": "ArtSource/HA04/MechanicShopCounter/Original/MechanicShop-counter-v01..png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1774,
+        "height": 887,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          118,
+          1754,
+          856
+        ]
+      },
+      "status": "archive_only",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "",
+      "ppu": 0,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 0
+    },
+    {
+      "role": "IvoWorkshopExterior",
+      "sourceName": "MechanicShop-exterior-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\MechanicShop-exterior-v01.png",
+      "sourceSha256": "58a036cbd0aeb8be8ce9e7bd4327cf0ceafe1aede4972ed6602f8e250226fa37",
+      "archivePath": "ArtSource/HA04/IvoWorkshopExterior/Original/MechanicShop-exterior-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1536,
+        "height": 1024,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          55,
+          18,
+          1487,
+          1024
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Exteriors/IvoWorkshopExterior.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "124799433d9421e91136637f2eb423e953457fddd026d7e1352916a850d63eda",
+      "derivedStats": {
+        "width": 1432,
+        "height": 1006,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          0,
+          0,
+          1432,
+          1006
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          55,
+          18,
+          1487,
+          1024
+        ]
+      },
+      "nativeFootprintUnits": [
+        19.88888888888889,
+        13.972222222222221
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "RepairShopInterior",
+      "sourceName": "RepairShop-background-v04.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\RepairShop-background-v04.png",
+      "sourceSha256": "e96b8e5b03b448055a7e9ada300c34a78f03b4c21d713d82b4b54ddeb3e2af14",
+      "archivePath": "ArtSource/HA04/RepairShopInterior/Original/RepairShop-background-v04.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1672,
+        "height": 941,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1672,
+          941
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Interiors/RepairShopInterior.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "35a7b1d031e6ec9c01b91f0bb78bdf065620e8471034615d95ebf9f6dca78b51",
+      "derivedStats": {
+        "width": 1280,
+        "height": 720,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      "operation": {
+        "sourceCrop": [
+          0,
+          0.25,
+          1672,
+          940.75
+        ],
+        "croppedAreaFraction": 0.0005313496280552332,
+        "method": "proportional cover crop, linear-light premultiplied-alpha Lanczos"
+      },
+      "nativeFootprintUnits": [
+        17.77777777777778,
+        10.0
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "RepairShopExterior",
+      "sourceName": "RepairShop-exterior-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\RepairShop-exterior-v01.png",
+      "sourceSha256": "80ef2ee8de31e45cdada750cfda4f84d3371cc001ea5a46d1fac8a62e899da9d",
+      "archivePath": "ArtSource/HA04/RepairShopExterior/Original/RepairShop-exterior-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1536,
+        "height": 1024,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          0,
+          0,
+          1518,
+          1012
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Exteriors/RepairShopExterior.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "afa74b932184fa87b7f6b87994439f1d7df32fa96713cc7098c66c3d3926df0c",
+      "derivedStats": {
+        "width": 1518,
+        "height": 1012,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          0,
+          0,
+          1518,
+          1012
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          0,
+          0,
+          1518,
+          1012
+        ]
+      },
+      "nativeFootprintUnits": [
+        21.083333333333332,
+        14.055555555555555
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "RepairWorkbench",
+      "sourceName": "RepairShop-workbench-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\RepairShop-workbench-v01.png",
+      "sourceSha256": "428a2067241dc3852f4656a53f710dedb3bde939a9082afceb0a772d7ecc7835",
+      "archivePath": "ArtSource/HA04/RepairWorkbench/Original/RepairShop-workbench-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1774,
+        "height": 887,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1730,
+          877
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Props/RepairWorkbench.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "4f921fa8fc1d7bea11d1679bf5dc7e4ec0f4666fc51110127717d303ca78bbe7",
+      "derivedStats": {
+        "width": 1730,
+        "height": 877,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1730,
+          877
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          0,
+          0,
+          1730,
+          877
+        ]
+      },
+      "nativeFootprintUnits": [
+        24.02777777777778,
+        12.180555555555555
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "StreetBench",
+      "sourceName": "Street-bench-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Street-bench-v01.png",
+      "sourceSha256": "473e50d5003aca9fd9aa8953325454440f9e49fc396801d836f5b7dcf045ddda",
+      "archivePath": "ArtSource/HA04/StreetBench/Original/Street-bench-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1774,
+        "height": 887,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          2,
+          1756,
+          887
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Props/StreetBench.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "284a8a0b010ccf4eef046057709cdce2d9d7667502f665d19e7da7176dd4e00e",
+      "derivedStats": {
+        "width": 1756,
+        "height": 885,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1756,
+          885
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          0,
+          2,
+          1756,
+          887
+        ]
+      },
+      "nativeFootprintUnits": [
+        24.38888888888889,
+        12.291666666666666
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "StreetLamp",
+      "sourceName": "Street-lamp-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Street-lamp-v01.png",
+      "sourceSha256": "896abbb97b031326045253dc2639372d07f2a493cb329a4ba3454d28ba2b4896",
+      "archivePath": "ArtSource/HA04/StreetLamp/Original/Street-lamp-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1024,
+        "height": 1536,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          37,
+          24,
+          992,
+          1518
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Props/StreetLamp.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "9712ced40596af951bcde6a08aede64987819cdf71138cca9917650acc6b0c7e",
+      "derivedStats": {
+        "width": 955,
+        "height": 1494,
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "alphaBounds": [
+          0,
+          0,
+          955,
+          1494
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          37,
+          24,
+          992,
+          1518
+        ]
+      },
+      "nativeFootprintUnits": [
+        13.26388888888889,
+        20.75
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "StreetPavement",
+      "sourceName": "Street-pavement-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Street-pavement-v01.png",
+      "sourceSha256": "6bcefb2ab601ccd9b7572f5b71e272475120b83ea136e7f28fe6715f1954f3b0",
+      "archivePath": "ArtSource/HA04/StreetPavement/Original/Street-pavement-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 2172,
+        "height": 724,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          2172,
+          724
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Street/StreetPavement.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 4096,
+      "derivedSha256": "41cd5ff046ab33a595b2013360dd56cd4dd813bc9e31f5b623bdcc70f6c4ca7a",
+      "derivedStats": {
+        "width": 2172,
+        "height": 724,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          2172,
+          724
+        ]
+      },
+      "operation": {
+        "method": "native 3:1 image retained, no crop/resize"
+      },
+      "nativeFootprintUnits": [
+        30.166666666666668,
+        10.055555555555555
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "StreetPlanter",
+      "sourceName": "Street-planter-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Street-planter-v01.png",
+      "sourceSha256": "2662d9210b88be39854f94a840890987c681d6c6779d0b946d00ef8ad06292f0",
+      "archivePath": "ArtSource/HA04/StreetPlanter/Original/Street-planter-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1774,
+        "height": 887,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          19,
+          1742,
+          867
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Props/StreetPlanter.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "1ccf2423f0667cb252b5b8ea06ea4f3006f1aeb893029ef1c5264bea18591b14",
+      "derivedStats": {
+        "width": 1742,
+        "height": 848,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1742,
+          848
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          0,
+          19,
+          1742,
+          867
+        ]
+      },
+      "nativeFootprintUnits": [
+        24.194444444444443,
+        11.777777777777779
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "StreetSky",
+      "sourceName": "Street-sky-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Street-sky-v01.png",
+      "sourceSha256": "f1eef5d82df5311f2b03576a39a2413c573bc6bd27c1e3f9aea9c9c2d87d7ae7",
+      "archivePath": "ArtSource/HA04/StreetSky/Original/Street-sky-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 2172,
+        "height": 724,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          2172,
+          724
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Street/StreetSky.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 4096,
+      "derivedSha256": "d9f4b20293dbf08ea8721068f54e4821d6b5c5870c8311c012f3bd5cd578c3cc",
+      "derivedStats": {
+        "width": 2172,
+        "height": 724,
+        "alphaMin": 255,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          2172,
+          724
+        ]
+      },
+      "operation": {
+        "method": "native 3:1 image retained, no crop/resize"
+      },
+      "nativeFootprintUnits": [
+        30.166666666666668,
+        10.055555555555555
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "StreetDistantTown",
+      "sourceName": "Street-town-background-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Street-town-background-v01.png",
+      "sourceSha256": "f9cca25d1796d4ba638e34a108a61ef06fb4693a133f04d31843b053fb756dfd",
+      "archivePath": "ArtSource/HA04/StreetDistantTown/Original/Street-town-background-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 2172,
+        "height": 724,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          17,
+          2172,
+          724
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Street/StreetDistantTown.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 4096,
+      "derivedSha256": "f7fab7b76f27f468a8e1b23d99643c9aca642cd2af4ac4c6605eb42db30ecb16",
+      "derivedStats": {
+        "width": 2172,
+        "height": 724,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          17,
+          2172,
+          724
+        ]
+      },
+      "operation": {
+        "method": "native 3:1 image retained, no crop/resize"
+      },
+      "nativeFootprintUnits": [
+        30.166666666666668,
+        10.055555555555555
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    },
+    {
+      "role": "UniversalShopCounter",
+      "sourceName": "Universal-counter-side-v01.png",
+      "sourcePath": "C:\\Users\\naghm\\OneDrive\\Desktop\\Uni\\Year3\\AI for Games\\Assignments\\Repaired_assets\\Universal-counter-side-v01.png",
+      "sourceSha256": "9ff5d880f714b1b3f3ac7835619d6d2f5dd351257d9cdc502a73efd48b33394f",
+      "archivePath": "ArtSource/HA04/UniversalShopCounter/Original/Universal-counter-side-v01.png",
+      "detectedFormat": "PNG",
+      "sourceStats": {
+        "width": 1254,
+        "height": 1254,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          19,
+          1240,
+          1254
+        ]
+      },
+      "status": "selected",
+      "tool": "unknown",
+      "model": "unknown",
+      "prompt": "unknown; not reconstructed from historical prompt packs",
+      "licence": "unknown; source publishing clearance pending",
+      "generationDate": "unknown",
+      "intakeDate": "2026-12-30",
+      "path": "Assets/Art/World/Props/UniversalShopCounter.png",
+      "ppu": 72,
+      "pivotX": 0.5,
+      "pivotY": 0,
+      "maxSize": 2048,
+      "derivedSha256": "bd6c38d4dfca003ced56f662a9529d9f50ec0422a47386884a3b20d87ee81fa8",
+      "derivedStats": {
+        "width": 1240,
+        "height": 1235,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "alphaBounds": [
+          0,
+          0,
+          1240,
+          1235
+        ]
+      },
+      "operation": {
+        "method": "trim alpha==0 padding only; all nonzero alpha/glow retained; no scale",
+        "sourceCrop": [
+          0,
+          19,
+          1240,
+          1254
+        ]
+      },
+      "nativeFootprintUnits": [
+        17.22222222222222,
+        17.15277777777778
+      ],
+      "placementStatus": "72PPU reference only; final scene scale/position deliberately unassigned",
+      "importSettings": {
+        "textureType": "Sprite",
+        "spriteMode": "Single",
+        "sRGB": true,
+        "alpha": "FromInput; preserve source coverage",
+        "filter": "Bilinear",
+        "wrap": "Clamp",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "npotScale": "None",
+        "generatePhysicsShape": false,
+        "verification": "expected targets; actual settings recorded separately in Docs/Verification/HA04-Art-ImportSettings.json"
+      }
+    }
+  ]
+}

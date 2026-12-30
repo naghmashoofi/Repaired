@@ -1,0 +1,2 @@
+Command	Success	Result	Parameters
+script	true	{"status":"completed","failed":false,"errors":[],"compilationFailed":false}	
