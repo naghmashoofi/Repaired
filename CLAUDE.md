@@ -1,5 +1,9 @@
 # Repaired project context
 
+## HA04 asset prompt rules
+
+Read Docs/ArtStyle.md and its current approved-direction addendum before writing an asset prompt. Include the approved subject, style and technical requirements and specify the approved reference image. The student pastes the exact prompt unchanged with that reference. Preserve each original output untouched in ArtSource, including rejected candidates, and normalize working copies only with the authorized method. Review against the anchor at gameplay size. If an output drifts, revise one prompt constraint and record the change. Log every asset's file, source/tool, exact prompt and style version, actual licence/credit, edits and date in Docs/AssetLog.md. Mark missing facts unknown. Verify free allowance and publishing terms before production, and disable training where supported. These rules are verified from HA04 and Lesson 10; exact CLAUDE-assets.md template alignment remains unverified until the kit file is available. Preserve approved notebook functionality and all accepted gameplay scope.
+
 This file follows the assignment brief. Lesson 4 context-kit templates have not been located, so template compliance remains unverified. ChatGPT/Codex is lecturer-approved.
 
 ## Project setup
