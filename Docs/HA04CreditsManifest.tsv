@@ -1,0 +1,8 @@
+# Actual C project-code/procedural rows only. Full shipping-art/font/audio clearance must be consolidated before submission.
+Assets/Scripts/Audio/ChapterAudioSynthesis.cs	yes	Project programming and procedural audio: ChatGPT/Codex under student direction.
+Assets/Scripts/Audio/ChapterAudioPresentation.cs	yes	Project programming and procedural audio: ChatGPT/Codex under student direction.
+Assets/Scripts/Presentation/Credits/ChapterCreditsOverlay.cs	yes	Project programming and procedural audio: ChatGPT/Codex under student direction.
+Assets/Art/Decor/CodePlanterClay.png	yes	Procedural decoration: original project code (Tools/generate_decor.py).
+Assets/Art/Decor/CodePlanterTeal.png	yes	Procedural decoration: original project code (Tools/generate_decor.py).
+Assets/Art/Decor/CodeBorder.png	yes	Procedural decoration: original project code (Tools/generate_decor.py).
+Assets/Scripts/Presentation/Credits/Fonts/Inter-Regular.ttf	yes	@Assets/Scripts/Presentation/Credits/Fonts/Inter-LICENSE.txt
