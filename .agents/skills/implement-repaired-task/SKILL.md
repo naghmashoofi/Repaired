@@ -5,6 +5,8 @@ description: Implement and verify exactly one student-approved Repaired Unity ta
 
 # Implement one approved Repaired task
 
+Through HA04 apply the temporary workflow in AGENTS.md first. Verify merged dependencies across packages and local prerequisites within the approved package. Reserve the Unity lane and report targeted evidence to the coordinator.
+
 Follow `AGENTS.md` and `CLAUDE.md` for the project workflow and ownership rules.
 
 1. **Confirm the task.** Read the root guidance, `Docs/HLD.md`, `Docs/Backlog.md`, the selected task in `Docs/Plans/`, and its linked specification. Identify exactly one task by ID. Confirm explicit student approval covers its current scope and behavior, verify its dependencies are satisfied, and confirm the acceptance criteria, exclusions and verification method. Stop before implementation if approval, a prerequisite or a design decision is missing. Return scope or behavior changes for renewed approval.

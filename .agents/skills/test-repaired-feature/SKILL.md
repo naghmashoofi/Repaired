@@ -5,6 +5,8 @@ description: Write and run reusable Unity Edit Mode regression tests from an app
 
 # Test one approved Repaired feature
 
+Through HA04 apply the temporary workflow in AGENTS.md first. Confirm the approved slice on its package branch and reserve the single Unity lane. Report targeted tests and milestone regressions separately.
+
 Follow `AGENTS.md` and `CLAUDE.md`. This skill authors and runs targeted Edit Mode tests. `$implement-repaired-task` owns the approved feature changes and full verification workflow. `$review-repaired-task` independently assesses the changes and evidence.
 
 1. **Confirm the task and branch.** Read the project guidance, `Docs/HLD.md`, `Docs/Backlog.md`, the approved task in `Docs/Plans/` and its linked specification in `Docs/Specs/`. Check Git status and confirm that the tests are within the approved scope and that work is on the task's dedicated branch. Preserve unrelated work. If approval, scope or branch setup is unresolved, stop and return to the implementation workflow.

@@ -21,8 +21,18 @@ public sealed class ChapterDialogue : MonoBehaviour
     private ChapterLine[] lines;
     private int index;
     private Action finish;
+    private ChapterPuzzleHandoff handoff;
 
     public bool IsOpen => lines != null;
+
+    public bool TryOpenForPuzzle(ChapterLine[] conversation, HorizontalMovement walker,
+        PlayerInteraction player, Camera camera, ChapterPuzzleHandoff request)
+    {
+        if (request == null || !request.IsCurrent || !TryOpen(conversation, walker, player, camera))
+            return false;
+        handoff = request;
+        return true;
+    }
 
     public bool TryOpen(ChapterLine[] conversation, HorizontalMovement walker,
         PlayerInteraction player, Camera camera, Action onFinish = null)
@@ -176,7 +186,16 @@ public sealed class ChapterDialogue : MonoBehaviour
             }
 
             var completed = finish;
-            Close();
+            // Keep both blockers until the destination has its own pair.
+            StopSpeech();
+            try
+            {
+                handoff?.Transfer(movement, interaction);
+            }
+            finally
+            {
+                Close();
+            }
             completed?.Invoke();
         });
         PlaceBubble();
@@ -184,7 +203,8 @@ public sealed class ChapterDialogue : MonoBehaviour
 
     private bool CheckActive()
     {
-        if (view && view.isActiveAndEnabled && movement && movement.isActiveAndEnabled &&
+        if ((handoff == null || handoff.IsCurrent) &&
+            view && view.isActiveAndEnabled && movement && movement.isActiveAndEnabled &&
             interaction && interaction.isActiveAndEnabled && Ready() && InputFault() == null &&
             bubble.gameObject.activeInHierarchy && next.isActiveAndEnabled && Array.TrueForAll(lines, Available))
             return true;
@@ -231,6 +251,7 @@ public sealed class ChapterDialogue : MonoBehaviour
         if (!IsOpen) return;
         lines = null;
         finish = null;
+        handoff = null;
         StopSpeech();
         if (reveal) reveal.ClearReveal();
         if (next)

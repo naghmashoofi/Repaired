@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public sealed class NotebookUI : MonoBehaviour
+public sealed class NotebookUI : MonoBehaviour, INotebookInput
 {
     [SerializeField] private PrototypeProgress progress;
     [SerializeField] private HorizontalMovement movement;
@@ -35,6 +35,8 @@ public sealed class NotebookUI : MonoBehaviour
     }
 
     private void Update() => ProcessInput();
+
+    void INotebookInput.ProcessNotebookInput() => ProcessInput();
 
     internal void ProcessInput()
     {
