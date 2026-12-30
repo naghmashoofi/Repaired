@@ -857,6 +857,32 @@ While the mechanics worked as intended, I identified several weaknesses in the o
 - **How I verified it** - [Student to complete.]
 - **Time spent** - [Student to complete.]
 
+## 2026-12-27 - Session 60 - Approved NPC and environment art reconciliation
+
+- **Goal** - Reconcile static asset preparation with the student's finalized designs.
+- **Model** - ChatGPT/Codex.
+- **Key prompts** - Preserve sources and technical settings, correct NPCs and room composition, identify integration conflicts and supply exact Mara prompt.
+- **What the AI produced** - Static prompt pack v0.5, ArtStyle v0.5 approved-direction addendum and A/B integration handoff.
+- **Accepted** - Student approved Mara45, Ivo60, Elin32/florist, left-facing NPCs, European storybook town, actual side-wall interior composition and wooden bird master.
+- **Changed (and why)** - Superseded earlier provisional prompts while retaining the old prompt pack and art baseline as history. Clothing, lighting, scenery and materials now match the latest decisions.
+- **Rejected (and why)** - No new artwork, gameplay edits, animation investigation or movement-speed change. No provenance invented.
+- **Agent verification and limitations** - Inspected Git worktree/status and R03-Elin screenshot. Main remains69ea7f2 with.vsconfig. A/B implementation work preserved. Automatic shell compilation hook reported missing original Pipeline on later reads; no hook changes or Unity verification performed. Preparation files saved through patch tooling. Elin role, side-wall geometry, bird panel orientation and notebook scope conflicts are documented for integration. No agents restarted.
+- **How I verified it** - [Student to complete.]
+- **Time spent** - [Student to complete.]
+
+## 2026-12-27 - Session 61 - Art approval, notebook audit and HA04 compliance
+
+- **Goal** - Record approved art direction, preserve notebook functionality and verify remaining HA04 obligations.
+- **Model** - ChatGPT/Codex with a separate read-only audit agent.
+- **Key prompts** - Reconcile Elin, mandatory interiors and side panel, preserve notebook, continue production preparation and report missing templates/deliverables.
+- **What the AI produced** - A scoped A integration audit, repository-owned prompt copy, verified HA04 prompt rules and compliance checklist.
+- **Accepted** - Student approved ArtStyle v0.5 and static prompts including Mara, confirmed florist identity, side-wall composition, side panel and preserved notebook. Mara generation remains external and pending.
+- **Changed (and why)** - C HLD records the current notebook-preservation decision above older exclusions. Art documentation now records actual Prototype versus Chapter migration evidence. CLAUDE contains verified asset prompt rules with exact template compliance explicitly pending. No gameplay or source artwork changed.
+- **Rejected (and why)** - No notebook removal or unsupported claim of Chapter wiring. No exact-template compliance, completed asset production, new licence or account allowance invented. No A/B model or scene changes.
+- **Agent verification and limitations** - Notebook exists and is wired in Prototype; Chapter wiring absent. Historical Spec11/Plan01 evidence is separate from current source inspection. Exact-name Drive, bounded lecture-file and ZIP checks found none of the three course templates. Broader recursive search stopped; other locations unverified. Some shell reads hit automatic original-checkout Pipeline failure, no hooks changed. Docs diff whitespace check passed before final log append. No Unity launch or tests.
+- **How I verified it** - [Student to complete.]
+- **Time spent** - [Student to complete.]
+
 ## 2026-12-27 - Session 62 - Parallel recovery and bounded continuation
 
 - **Goal** - Recover A/B/C status, continue approved work and bound new notebook and HA04 tasks.
@@ -880,6 +906,19 @@ While the mechanics worked as intended, I identified several weaknesses in the o
 - **Changed (and why)** - Plan status and this draft now reflect the accepted functional review and reused evidence: 11/11 passed, 147456 circuit arrangements, historical compilation completed and test exit 0. Review-record fingerprints include final documentation. No source, test, hook, settings or IDE changes made during finalization.
 - **Rejected (and why)** - No duplicate Unity launch or model redesign. A stale agent process/file observation was corrected after refreshing live state.
 - **Agent verification and limitations** - Current agent inspected the approved plan/specification, layout images, actual model code, assertions, existing XML/log and source SHA-256 fingerprints. All five model criteria passed; no confirmed runtime defect or integration-contract violation. Historical 11/11 result remains applicable to unchanged model/test sources; no new Unity launch, compilation or tests. Package-cache UI path failures and Mono/debugger shutdown messages contain no demonstrated B1 cause; exact environmental cause remains undetermined. Clean-Console verification is deferred to integration, not claimed passed. Deferred coverage: exhaustive Valid/Shorted/immutability assertions, malformed separate-array overload inputs, independent connectivity oracle. Existing hook change matches merged main and is excluded; incidental settings/IDE files are preserved and excluded. Student personal fields, verification and approval remain pending; later edits require refreshed review fingerprints before PR handoff.
+- **How I verified it** - [Student to complete.]
+- **Time spent** - [Student to complete.]
+
+## 2026-12-29 - C procedural pilot record (original stream label: Session 63)
+
+- **Goal** - Produce two distinct procedural visual methods while static generation proceeds externally.
+- **Model** - ChatGPT/Codex with Agent C.
+- **Key prompts** - Implement one noninteractive planter palette pair and a seamless two-colour UI border, preserving provenance and existing worktrees.
+- **What the AI produced** - Deterministic generator, clay/teal planter outputs and border tile, with pure-code tests. Unity checks queued.
+- **Accepted** - Student approved the palette and tiling pilot. Credits remains a separate pending task.
+- **Changed (and why)** - Isolated output generation can proceed without external artwork. No scene integration or movement/animation change.
+- **Rejected (and why)** - No AI asset generation, optional polish, credits implementation or duplicate Unity process.
+- **Agent verification and limitations** - Agent reports4/4 pure-code checks passed. Unity import, retained Editor tests, student visual acceptance and actual in-game use remain pending. Two different methods are demonstrated in generated samples, not yet certified in final gameplay.
 - **How I verified it** - [Student to complete.]
 - **Time spent** - [Student to complete.]
 
@@ -964,6 +1003,19 @@ I also verified that fitting the circuit board immediately closed the repair pan
 Both targeted manual checks passed. These checks supplement my earlier complete Chapter playthrough; they do not represent a new full-route regression or Windows build verification.
 - **Time spent** - Not recorded.
 Session69 student-verification supplement (2026-12-30): the student explicitly reported both short manual checks passed: early-Elin exact line/movement lock-release/unchanged Ivo objective; board Fit auto-close/automatic Mara dialogue/P5/no empty bird panel/box reopen. Coordinator prepared disposable runtime-only prerequisite fixtures; this is not a new complete-route run or automated evidence labelled manual. Stopped with playing=false/dirty=false; quit exit0 saved=[],discarded=[]. No authored/source changes. Student personal fields remain untouched; own commit/push/merge and final integration checks remain pending.
+
+## 2026-12-30 - Session 70 - HA04 procedural puzzle presentation and scoped corrections
+
+- **Goal** - Complete only the approved isolated B puzzle graphics/UI task, preserving approved mechanics and exact model geometry.
+- **Model** - ChatGPT/Codex Agent B with separate read-only reviewer and coordinator.
+- **Key prompts** - Procedural P1–P5/final-assembly graphics; four explicitly approved review corrections; focused graphics/bounds/Undo verification; preserve old evidence and defer full regression to integration.
+- **What the AI produced** - Isolated geometry/presentation adapters, explicit additive Editor helper, retained tests/metadata and actual recipe/evidence. No existing scene/controller/model changes.
+- **Accepted** - Student approved the HA04 execution scope and all four corrections: readable equal24T coaxial layers, correct noncircular bounds, full Editor Undo recording and canonical parent-folder metadata. No further puzzle or narrative changes approved.
+- **Changed (and why)** - B task branch is codex/ha04-puzzle-presentation at merged B1 baseline0093251; only hooks differ from current main, no runtime/model baseline difference. Main rig geometry stays exact; labelled same-axle inset distinguishes coincident layers. Rectangular shapes honor per-axis dimensions, circular gears stay isotropic. Existing hierarchy mutations are recorded for Undo. Parent GUIDs match C, children preserved. Coordinator consolidated exact A/main/C historical log bodies; C's colliding pilot Session63 heading is explicitly labelled with its original stream number rather than overwriting B1 Session63. Personal fields preserved.
+- **Rejected (and why)** - No model/story/input mutations, scene autoload/save, new image generation, shared-controller edits, commit/push/merge or PR creation.
+- **Agent verification and limitations** - Compilation completed with failed=false, errors=[], compilationFailed=false. First13-case run passed9 and failed4 from ambiguous reflection overload selection in the test harness; exact VertexHelper selection corrected it. Final13/13 passed, zero failed/skipped/inconclusive. Normal PlayMode motion probe passed four signed outputs, disconnected output, coaxial/idler rates and stop-on-edit; disposable fixture removed. Historical Editor-only SearchInit exception preserved separately, no game stack; final live Console0errors/0warnings. Editor quit exit0 saved=[], discarded=[]; no rerun after interrupted operation was confirmed completed. Independent re-review found no remaining source defect and inspected raw final XML/console/probe evidence without rerunning tests. Actual Chapter full Apply/reapply/whole Undo,1280x720 physical/readability checks and route/Windows acceptance remain required integration checks, not passed here. Canonical final snapshot and student handoff remain pending after this draft review.
+- **How I verified it** - I reviewed the production puzzle presentation implementation and the reported automated verification results. I reviewed the corrections, including the final 13/13 passing targeted tests, motion verification and successful independent review. I confirmed that the approved puzzle mechanics were preserved and that presentation improvements did not introduce new gameplay rules. I also reviewed the synchronization report confirming that the 22 production files match the reviewed package and that the merged A1 development history remains intact. Personal gameplay verification of the integrated production puzzle presentation remains pending.
+- **Time spent** - Not recorded.
 
 ## 2026-12-30 - Session 73 - A1 local conflict resolution
 
