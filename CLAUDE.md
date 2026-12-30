@@ -30,6 +30,8 @@ This file follows the assignment brief. Lesson 4 context-kit templates have not 
 
 ## Workflow
 
+Through HA04 apply the temporary HA04 workflow in AGENTS.md before the standard rules below. It governs package scope, parallel worktrees, verification and documentation ownership.
+
 Follow these steps for every feature. Preserve existing uncommitted work and keep implementation limited to one approved task at a time.
 
 1. **Plan - $plan-repaired-feature**

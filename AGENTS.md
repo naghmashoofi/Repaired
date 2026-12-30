@@ -8,6 +8,17 @@
 
 ## Workflow
 
+### Temporary HA04 workflow (approved 2026-12-27)
+
+Through HA04 this section takes precedence over conflicting serial task rules below, in CLAUDE.md, plans and project skills. All other safeguards remain in force.
+
+- The review and PR unit is one approved package. Preserve roadmap and acceptance IDs. A1 covers R02c and R03a/b, A2 R04a/b, B1 R05a and R08a, A3 R05b through R07, A4 R08b through R10, C1 R12a/b. R11 remains the integration and separately approved cutover gate. Package membership grants no implementation approval.
+- Run at most three independent streams on separate package branches and worktrees from verified main. Verify actual dependencies before starting each slice. Within a package verify prerequisites locally. Across packages confirm required merges and integrate the updated baseline before dependent work. Unrelated packages need not wait.
+- The coordinator assigns exclusive paths and freezes shared interfaces before dependent edits. A owns shared Unity integration, B puzzle models and C narrative and production assets. Only the coordinator edits shared documentation, consolidating concise specs, plans, evidence and each session's Dev Log draft before review.
+- The coordinator grants one Unity lane at a time including imports, compilation, tests and builds. Keep hooks and security controls intact. Run targeted checks per slice and full regressions at foundations, middle chapter, complete route and final Windows integration. Attribute reused evidence to unchanged behavior and report gaps.
+- Independently review each package including documentation. Recheck changes against reviewed content before PR handoff. Student approval for changes, student commits, pushes and merges, and explicit PR authorization remain required. Flag dependency blocks and schedule risks immediately.
+
+
 Follow these steps for every feature. Preserve existing uncommitted work and keep implementation limited to one approved task at a time.
 
 1. **Plan - $plan-repaired-feature**

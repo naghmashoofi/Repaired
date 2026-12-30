@@ -5,6 +5,8 @@ description: Draft or update a Repaired work-session entry in Docs/DevLog.md. Us
 
 # Draft a Repaired Dev Log entry
 
+Through HA04 apply the temporary workflow in AGENTS.md first. Each stream supplies its own session notes. Only the coordinator edits Docs/DevLog.md.
+
 Follow `AGENTS.md` and `CLAUDE.md`.
 
 1. **Identify the session.** Read `Docs/DevLog.md` and check its existing dates, session numbers and drafts. Reuse the current session number when continuing its draft. For a new session, use the next unused number and the session's date. Ask the student if the session is ambiguous.

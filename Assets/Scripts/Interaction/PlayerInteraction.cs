@@ -15,8 +15,12 @@ public sealed class PlayerInteraction : MonoBehaviour
     private readonly HashSet<Object> inputBlockers = new();
     private int lastUnlockFrame = -1;
 
-    internal NotebookUI Notebook { private get; set; }
+    internal INotebookInput Notebook { private get; set; }
 
+    internal void UnregisterNotebook(INotebookInput owner)
+    {
+        if (ReferenceEquals(Notebook, owner)) Notebook = null;
+    }
     internal bool CanOpenNotebook
     {
         get
@@ -40,7 +44,7 @@ public sealed class PlayerInteraction : MonoBehaviour
     private void Update()
     {
         // Give the notebook first refusal before dispatching a world interaction.
-        if (Notebook != null) Notebook.ProcessInput();
+        if (Notebook != null) Notebook.ProcessNotebookInput();
         SelectNearestAvailable();
         inputBlockers.RemoveWhere(owner => owner == null);
         if (waitForInteractRelease && (Keyboard.current == null || !Keyboard.current.eKey.isPressed))

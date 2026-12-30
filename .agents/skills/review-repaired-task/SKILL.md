@@ -5,6 +5,8 @@ description: Independently review one approved Repaired Unity task against its s
 
 # Review one approved Repaired task
 
+Through HA04 apply the temporary workflow in AGENTS.md first. Independently review the complete package against each approved slice. Use its package ID and coordinator-designated plan for one review record including consolidated documentation.
+
 Follow `AGENTS.md` and `CLAUDE.md`. Prefer a fresh Codex session for independent review. Report when one is unavailable.
 
 ## Review

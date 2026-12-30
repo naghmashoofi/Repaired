@@ -5,6 +5,8 @@ description: Plan one Repaired Unity feature or implementation slice before codi
 
 # Plan one Repaired feature
 
+Through HA04 apply the temporary workflow in AGENTS.md first. Plan independently approved slices on a shared package branch with one PR per package. Send drafts to the coordinator for documentation.
+
 Follow the project workflow in `AGENTS.md` and `CLAUDE.md`.
 
 1. **Read the project.** Read the root guidance, then `Docs/HLD.md`, `Docs/Backlog.md`, `Docs/Specs/README.md`, and relevant specs, runtime code and Editor tooling. Inspect Git status and preserve existing work. Use specs 04 and 03 as examples of the core format and an incremental slice. Verify dated claims in `Docs/HA02-Preparation.md` against current files.
